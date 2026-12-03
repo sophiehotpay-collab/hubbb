@@ -1,0 +1,1693 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#0a0a0a">
+<meta name="description" content="Premium Content Vault — Instant access to exclusive packs.">
+<title>Premium Content Vault — Instant Access</title>
+
+<link rel="preconnect" href="https://cdnjs.cloudflare.com">
+<link rel="preconnect" href="https://cdn.tailwindcss.com">
+
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="css/all.min.css">
+
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          red: { DEFAULT: '#e50914', dark: '#b20710', light: '#ff4d5a' },
+          dark: { DEFAULT: '#0a0a0a', card: '#141414', soft: '#1a1a1a', border: '#222' }
+        },
+        fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] }
+      }
+    }
+  }
+</script>
+
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{scroll-behavior:smooth}
+  body{background:#0a0a0a;color:#fff;font-family:'Inter',system-ui,sans-serif;overflow-x:hidden}
+  ::-webkit-scrollbar{width:6px;height:6px}
+  ::-webkit-scrollbar-track{background:#0a0a0a}
+  ::-webkit-scrollbar-thumb{background:#e50914;border-radius:3px}
+
+  /* URGENCY BAR */
+  .urgency-bar{
+    background:linear-gradient(90deg,#b20710,#e50914,#b20710);
+    background-size:200% 100%;
+    animation:urgencyPulse 3s linear infinite;
+    color:#fff;font-size:11px;font-weight:800;letter-spacing:.5px;
+    padding:8px 12px;text-align:center;
+    border-bottom:2px solid #ff4d5a;
+    display:flex;align-items:center;justify-content:center;gap:8px;
+    flex-wrap:wrap;
+  }
+  @keyframes urgencyPulse{
+    0%{background-position:0% 50%}
+    100%{background-position:200% 50%}
+  }
+  .urgency-timer{
+    background:rgba(0,0,0,.4);
+    padding:3px 10px;border-radius:4px;
+    font-family:'Courier New',monospace;
+    font-weight:900;
+    display:inline-flex;align-items:center;gap:4px;
+  }
+  .urgency-timer span{color:#fcd34d}
+
+  header{transition:box-shadow .2s;background:#0a0a0a}
+  header.scrolled{box-shadow:0 4px 20px rgba(229,9,20,.3)}
+
+  /* IMG PLACEHOLDER */
+  .img-placeholder{
+    position:absolute;inset:0;
+    background:linear-gradient(135deg,#1a0505 0%,#2a0808 50%,#0a0a0a 100%);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    color:#e50914;gap:10px;z-index:1;
+  }
+  .img-placeholder .icon{
+    width:70px;height:70px;border-radius:50%;
+    background:rgba(229,9,20,.15);display:flex;align-items:center;justify-content:center;
+    font-size:30px;border:2px solid rgba(229,9,20,.5);box-shadow:0 0 30px rgba(229,9,20,.4);
+    animation:iconPulse 2s ease-in-out infinite;
+  }
+  @keyframes iconPulse{
+    0%,100%{transform:scale(1);opacity:.8}
+    50%{transform:scale(1.05);opacity:1}
+  }
+  .img-placeholder .label{font-size:11px;font-weight:900;letter-spacing:3px}
+  .img-placeholder .sublabel{font-size:9px;color:#666;font-weight:600}
+
+  /* HERO */
+  .hero{
+    background:
+      radial-gradient(ellipse at top, rgba(229,9,20,.25), transparent 60%),
+      linear-gradient(180deg,#0a0a0a,#140505);
+    padding:40px 20px;
+    text-align:center;position:relative;overflow:hidden;
+    border-bottom:2px solid #e50914;
+  }
+  .hero::before{
+    content:'';position:absolute;inset:0;
+    background:repeating-linear-gradient(45deg,transparent,transparent 40px,rgba(229,9,20,.03) 40px,rgba(229,9,20,.03) 80px);
+    pointer-events:none;
+  }
+  .hero-content{position:relative;z-index:1;max-width:800px;margin:0 auto}
+
+  .hero-badge{
+    display:inline-flex;align-items:center;gap:8px;
+    background:rgba(229,9,20,.15);
+    border:1px solid rgba(229,9,20,.5);
+    color:#e50914;
+    padding:6px 14px;border-radius:999px;
+    font-size:11px;font-weight:800;letter-spacing:1px;
+    margin-bottom:16px;
+    animation:badgePulse 2s ease-in-out infinite;
+  }
+  @keyframes badgePulse{
+    0%,100%{box-shadow:0 0 0 0 rgba(229,9,20,.5)}
+    50%{box-shadow:0 0 0 10px rgba(229,9,20,0)}
+  }
+
+  .hero h1{
+    font-size:clamp(28px,6vw,52px);
+    font-weight:900;line-height:1.1;
+    margin-bottom:14px;
+    text-shadow:0 2px 20px rgba(0,0,0,.5);
+  }
+  .hero h1 .highlight{
+    background:linear-gradient(135deg,#e50914,#ff4d5a);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+    background-clip:text;
+  }
+
+  .hero-subtitle{
+    font-size:14px;
+    color:#bbb;
+    max-width:500px;margin:0 auto 24px;
+    line-height:1.6;
+  }
+
+  .hero-stats{
+    display:flex;align-items:center;justify-content:center;
+    gap:20px;flex-wrap:wrap;margin-bottom:24px;
+  }
+  .hero-stat{
+    display:flex;flex-direction:column;align-items:center;
+    padding:10px 16px;
+    background:rgba(255,255,255,.03);
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:10px;
+    min-width:90px;
+  }
+  .hero-stat-num{
+    font-size:20px;font-weight:900;color:#e50914;line-height:1;
+  }
+  .hero-stat-label{
+    font-size:9px;color:#888;font-weight:600;
+    letter-spacing:.5px;margin-top:4px;text-transform:uppercase;
+  }
+
+  .hero-cta-group{
+    display:flex;align-items:center;justify-content:center;
+    gap:12px;flex-wrap:wrap;
+  }
+  .btn-hero-primary{
+    display:inline-flex;align-items:center;gap:10px;
+    background:linear-gradient(135deg,#e50914,#b20710);
+    color:#fff;font-weight:900;font-size:14px;
+    padding:16px 32px;border-radius:12px;
+    border:2px solid #ff4d5a;
+    text-decoration:none;text-transform:uppercase;
+    letter-spacing:1px;
+    box-shadow:0 8px 30px rgba(229,9,20,.6);
+    transition:all .2s;
+    animation:ctaPulse 2.5s ease-in-out infinite;
+  }
+  @keyframes ctaPulse{
+    0%,100%{box-shadow:0 8px 30px rgba(229,9,20,.6);transform:scale(1)}
+    50%{box-shadow:0 12px 45px rgba(229,9,20,1);transform:scale(1.02)}
+  }
+  .btn-hero-primary:hover{transform:translateY(-2px) scale(1.03)}
+  .btn-hero-primary:active{transform:scale(.97)}
+
+  .btn-hero-secondary{
+    display:inline-flex;align-items:center;gap:8px;
+    background:rgba(255,255,255,.05);
+    color:#fff;font-weight:700;font-size:13px;
+    padding:14px 24px;border-radius:12px;
+    border:1px solid rgba(255,255,255,.15);
+    text-decoration:none;text-transform:uppercase;
+    letter-spacing:.5px;
+    transition:all .2s;
+  }
+  .btn-hero-secondary:hover{
+    background:rgba(255,255,255,.1);
+    border-color:rgba(229,9,20,.5);
+  }
+
+  .trust-row{
+    display:flex;align-items:center;justify-content:center;
+    gap:20px;flex-wrap:wrap;
+    margin-top:20px;padding-top:20px;
+    border-top:1px solid rgba(255,255,255,.08);
+  }
+  .trust-item{
+    display:flex;align-items:center;gap:6px;
+    font-size:11px;color:#999;font-weight:600;
+  }
+  .trust-item i{color:#25D366}
+
+  /* FEATURED */
+  .featured-card{
+    background:#141414;border:3px solid #e50914;border-radius:16px;overflow:hidden;
+    cursor:pointer;transition:transform .3s ease, box-shadow .3s ease;
+    margin-bottom:20px;position:relative;display:grid;grid-template-columns:1fr;
+    box-shadow:0 0 40px rgba(229,9,20,.3);
+  }
+  @media(min-width:768px){.featured-card{grid-template-columns:1.1fr 1fr}}
+  .featured-card:hover{box-shadow:0 12px 60px rgba(229,9,20,.5);transform:translateY(-3px)}
+  .featured-badge{
+    position:absolute;top:14px;left:14px;z-index:10;
+    background:linear-gradient(135deg,#e50914,#b20710);color:#fff;
+    font-size:11px;font-weight:900;padding:7px 14px;border-radius:999px;
+    box-shadow:0 4px 16px rgba(229,9,20,.7);letter-spacing:1px;
+    display:flex;align-items:center;gap:6px;
+    animation:featuredPulse 2s ease-in-out infinite;
+  }
+  @keyframes featuredPulse{
+    0%,100%{transform:scale(1);box-shadow:0 4px 16px rgba(229,9,20,.7)}
+    50%{transform:scale(1.05);box-shadow:0 6px 24px rgba(229,9,20,1)}
+  }
+  .featured-image{position:relative;aspect-ratio:16/10;overflow:hidden;background:#1a1a1a}
+  @media(min-width:768px){.featured-image{aspect-ratio:auto;height:100%;min-height:360px}}
+  .featured-image img{
+    width:100%;height:100%;object-fit:cover;display:block;
+    transition:transform .5s ease;position:relative;z-index:2;
+  }
+  .featured-card:hover .featured-image img{transform:scale(1.05)}
+  .featured-image::after{
+    content:'';position:absolute;inset:0;z-index:3;
+    background:linear-gradient(180deg,transparent 50%,rgba(0,0,0,.7) 100%);
+    pointer-events:none;
+  }
+  .featured-body{padding:24px;display:flex;flex-direction:column;gap:14px;justify-content:center}
+  .featured-title{font-size:22px;font-weight:900;line-height:1.2;color:#fff;text-transform:uppercase}
+  .featured-desc{font-size:13px;color:#999;line-height:1.5;font-weight:500}
+  .featured-stats{
+    display:flex;align-items:center;gap:16px;font-size:11px;color:#999;font-weight:600;
+    padding:10px 0;border-top:1px solid #222;border-bottom:1px solid #222;
+  }
+  .featured-stats i{color:#e50914}
+  .featured-price-row{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+  .featured-price{color:#e50914;font-weight:900;font-size:42px;line-height:1}
+  .featured-price-old{color:#666;font-size:14px;text-decoration:line-through}
+  .featured-save{background:#e50914;color:#fff;font-size:10px;font-weight:800;padding:5px 10px;border-radius:6px}
+  .featured-buy{
+    background:linear-gradient(135deg,#e50914,#b20710);color:#fff;font-weight:800;font-size:14px;
+    padding:16px 24px;border-radius:12px;border:0;cursor:pointer;
+    width:100%;display:flex;align-items:center;justify-content:center;gap:8px;
+    transition:all .2s;text-transform:uppercase;box-shadow:0 6px 20px rgba(229,9,20,.5);
+  }
+  .featured-buy:hover{background:linear-gradient(135deg,#ff4d5a,#e50914)}
+
+  /* CARDS */
+  .card{
+    background:#141414;border:2px solid #e50914;border-radius:14px;overflow:hidden;
+    cursor:pointer;transition:transform .3s cubic-bezier(.34,1.56,.64,1),box-shadow .3s ease;
+    animation:cardIn .4s ease forwards;opacity:0;
+    display:flex;flex-direction:column;content-visibility:auto;contain-intrinsic-size:400px;
+  }
+  @keyframes cardIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+  .card:hover{transform:translateY(-6px);box-shadow:0 16px 40px rgba(229,9,20,.4)}
+
+  .card-image{position:relative;aspect-ratio:16/10;overflow:hidden;background:#1a1a1a}
+  .card-image img{
+    width:100%;height:100%;object-fit:cover;display:block;
+    transition:transform .5s;position:relative;z-index:2;
+  }
+  .card:hover .card-image img{transform:scale(1.08)}
+  .card-image::after{
+    content:'';position:absolute;inset:0;z-index:3;
+    background:linear-gradient(180deg,transparent 50%,rgba(0,0,0,.9) 100%);
+    pointer-events:none;
+  }
+
+  .badge-preview{
+    position:absolute;top:10px;left:10px;z-index:5;
+    background:#e50914;color:#fff;font-size:10px;font-weight:800;
+    padding:5px 11px;border-radius:999px;box-shadow:0 4px 12px rgba(229,9,20,.6);
+    display:flex;align-items:center;gap:4px;
+  }
+  .badge-preview.no-video{
+    background:#8b5cf6;
+    box-shadow:0 4px 12px rgba(139,92,246,.6);
+  }
+  .badge-views{
+    position:absolute;top:10px;right:10px;z-index:5;
+    background:rgba(0,0,0,.8);color:#e50914;font-size:10px;font-weight:700;
+    padding:5px 10px;border-radius:999px;border:1px solid rgba(229,9,20,.4);
+    display:flex;align-items:center;gap:4px;
+  }
+
+  .play-overlay{
+    position:absolute;inset:0;z-index:4;
+    display:flex;align-items:center;justify-content:center;
+    opacity:0;transition:opacity .3s;
+    background:radial-gradient(circle,rgba(0,0,0,.5),rgba(0,0,0,.2));
+  }
+  .card:hover .play-overlay,
+  .featured-card:hover .play-overlay{opacity:1}
+  @media(hover:none){.play-overlay{opacity:1;background:rgba(0,0,0,.2)}}
+
+  .play-btn{
+    width:60px;height:60px;background:#e50914;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    font-size:22px;color:#fff;box-shadow:0 0 30px rgba(229,9,20,.9);
+  }
+  .play-btn.photo-icon{
+    background:#8b5cf6;
+    box-shadow:0 0 30px rgba(139,92,246,.9);
+  }
+
+  .card-body{display:flex;flex-direction:column}
+  .card-block-title{padding:12px;border-bottom:1px solid #222}
+  .card-title-row{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+  .card-title{
+    color:#fff;font-weight:800;font-size:13px;line-height:1.35;
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;
+    overflow:hidden;text-transform:uppercase;
+  }
+  .discount-tag{
+    background:rgba(229,9,20,.15);color:#e50914;font-size:9px;font-weight:800;
+    padding:3px 7px;border-radius:4px;border:1px solid rgba(229,9,20,.4);
+    white-space:nowrap;flex-shrink:0;
+  }
+  .card-block-desc{padding:10px 12px;background:#0f0f0f;border-bottom:1px solid #222}
+  .card-desc{
+    font-size:10px;color:#999;line-height:1.4;
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+  }
+  .card-block-stats{
+    padding:8px 12px;background:#141414;border-bottom:1px solid #222;
+    display:flex;align-items:center;gap:12px;
+  }
+  .stat-item{display:flex;align-items:center;gap:4px;font-size:10px;color:#999;font-weight:600}
+  .stat-item i{color:#e50914;font-size:10px}
+
+  .card-block-price{
+    padding:12px;display:flex;align-items:center;justify-content:space-between;gap:8px;
+    border-bottom:1px solid #222;
+  }
+  .price-label{font-size:9px;font-weight:700;color:#666;text-transform:uppercase;letter-spacing:.8px;margin-bottom:3px}
+  .price-row{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+  .card-price{color:#e50914;font-weight:900;font-size:24px;line-height:1}
+  .card-price-old{color:#666;font-size:11px;text-decoration:line-through}
+  .save-badge{background:#e50914;color:#fff;font-size:9px;font-weight:800;padding:4px 8px;border-radius:4px}
+  .card-block-action{padding:10px 12px 12px}
+
+  .btn-buy{
+    background:linear-gradient(135deg,#e50914,#b20710);color:#fff;font-weight:800;font-size:12px;
+    padding:12px;border-radius:10px;border:0;cursor:pointer;
+    width:100%;display:flex;align-items:center;justify-content:center;gap:6px;
+    transition:all .2s;text-transform:uppercase;box-shadow:0 4px 14px rgba(229,9,20,.35);
+  }
+  .btn-buy:hover{background:linear-gradient(135deg,#ff4d5a,#e50914)}
+
+  /* BENEFITS */
+  .benefits-section{
+    padding:48px 16px;
+    background:linear-gradient(180deg,#0a0a0a,#140505);
+    border-top:2px solid #e50914;
+    border-bottom:2px solid #e50914;
+  }
+  .benefits-title{
+    text-align:center;
+    font-size:clamp(20px,4vw,28px);
+    font-weight:900;
+    margin-bottom:8px;
+  }
+  .benefits-subtitle{
+    text-align:center;font-size:13px;color:#999;
+    margin-bottom:32px;max-width:500px;margin-left:auto;margin-right:auto;
+  }
+  .benefits-grid{
+    display:grid;grid-template-columns:1fr;gap:14px;
+    max-width:900px;margin:0 auto;
+  }
+  @media(min-width:640px){.benefits-grid{grid-template-columns:repeat(2,1fr)}}
+  @media(min-width:900px){.benefits-grid{grid-template-columns:repeat(3,1fr)}}
+  
+  .benefit-card{
+    background:#141414;
+    border:2px solid #222;
+    border-radius:14px;
+    padding:20px;
+    display:flex;flex-direction:column;gap:12px;
+    transition:all .3s;
+  }
+  .benefit-card:hover{
+    border-color:#e50914;
+    transform:translateY(-4px);
+    box-shadow:0 8px 24px rgba(229,9,20,.3);
+  }
+  .benefit-icon{
+    width:48px;height:48px;border-radius:12px;
+    background:linear-gradient(135deg,rgba(229,9,20,.2),rgba(229,9,20,.05));
+    border:1px solid rgba(229,9,20,.4);
+    display:flex;align-items:center;justify-content:center;
+    font-size:22px;color:#e50914;
+  }
+  .benefit-title{font-size:14px;font-weight:800;color:#fff}
+  .benefit-desc{font-size:12px;color:#999;line-height:1.5}
+
+  /* PROOFS */
+  .proofs-section{
+    padding:32px 16px;
+    background:linear-gradient(180deg,#140505,#0a0a0a);
+    border-top:2px solid #e50914;
+    border-bottom:2px solid #e50914;
+  }
+  .proofs-title{
+    text-align:center;font-size:22px;font-weight:900;margin-bottom:6px;color:#fff;
+    display:flex;align-items:center;justify-content:center;gap:10px;
+  }
+  .proofs-title i{color:#25D366;font-size:20px}
+  .proofs-subtitle{text-align:center;font-size:12px;color:#999;margin-bottom:24px}
+
+  .proofs-grid{display:grid;grid-template-columns:1fr;gap:16px;max-width:380px;margin:0 auto}
+  @media(min-width:640px){.proofs-grid{grid-template-columns:repeat(3,1fr);max-width:1100px;gap:20px}}
+
+  .proof-item{
+    position:relative;width:100%;aspect-ratio:828/1792;
+    background:linear-gradient(135deg,#1a0505,#2a0808);
+    border:2px solid #222;border-radius:14px;overflow:hidden;cursor:pointer;
+    transition:all .3s ease;box-shadow:0 4px 20px rgba(0,0,0,.5);
+  }
+  .proof-item:hover{border-color:#e50914;transform:translateY(-6px) scale(1.02);box-shadow:0 12px 40px rgba(229,9,20,.4)}
+  .proof-item img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s ease;position:relative;z-index:1}
+  .proof-item:hover img{transform:scale(1.05)}
+
+  .proof-item .proof-badge{
+    position:absolute;top:10px;right:10px;background:#25D366;color:#fff;
+    padding:5px 10px;border-radius:8px;font-size:9px;font-weight:900;
+    display:flex;align-items:center;gap:4px;
+    box-shadow:0 3px 12px rgba(37,211,102,.6);z-index:2;
+  }
+  .proof-item .proof-name{
+    position:absolute;bottom:0;left:0;right:0;
+    background:linear-gradient(0deg,rgba(0,0,0,.95) 0%,rgba(0,0,0,.7) 60%,transparent 100%);
+    padding:40px 12px 14px;font-size:12px;font-weight:800;color:#fff;
+    text-align:center;z-index:3;text-shadow:0 2px 8px rgba(0,0,0,.8);
+  }
+  .proof-item .proof-name small{display:block;font-size:9px;color:#25D366;font-weight:600;margin-top:2px}
+  .proof-item .proof-label{
+    position:absolute;top:10px;left:10px;background:rgba(229,9,20,.9);color:#fff;
+    padding:5px 10px;border-radius:8px;font-size:9px;font-weight:900;z-index:2;
+    box-shadow:0 3px 12px rgba(229,9,20,.6);
+  }
+  .proof-item .proof-fallback{
+    position:absolute;inset:0;background:linear-gradient(135deg,#1a0505,#2a0808);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    color:#e50914;gap:10px;padding:20px;text-align:center;z-index:1;
+  }
+  .proof-item .proof-fallback i{font-size:48px;opacity:.5}
+  .proof-item .proof-fallback span{font-size:11px;font-weight:700;letter-spacing:1px;opacity:.7}
+
+  /* FAQ */
+  .faq-section{
+    padding:48px 16px;
+    background:#0a0a0a;
+  }
+  .faq-title{
+    text-align:center;font-size:clamp(20px,4vw,28px);
+    font-weight:900;margin-bottom:8px;
+  }
+  .faq-subtitle{
+    text-align:center;font-size:13px;color:#999;
+    margin-bottom:32px;
+  }
+  .faq-grid{
+    max-width:700px;margin:0 auto;
+    display:flex;flex-direction:column;gap:12px;
+  }
+  .faq-item{
+    background:#141414;
+    border:1px solid #222;
+    border-radius:12px;
+    overflow:hidden;
+    transition:border-color .2s;
+  }
+  .faq-item.open{border-color:#e50914}
+  .faq-question{
+    padding:16px 20px;
+    cursor:pointer;
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+    font-size:13px;font-weight:700;color:#fff;
+  }
+  .faq-question i{color:#e50914;transition:transform .3s;font-size:12px}
+  .faq-item.open .faq-question i{transform:rotate(180deg)}
+  .faq-answer{
+    max-height:0;overflow:hidden;
+    transition:max-height .3s ease;
+    padding:0 20px;
+    color:#999;font-size:12px;line-height:1.6;
+  }
+  .faq-item.open .faq-answer{
+    max-height:200px;padding:0 20px 16px;
+  }
+
+  /* FINAL CTA */
+  .final-cta{
+    padding:48px 20px;
+    background:
+      radial-gradient(ellipse at center, rgba(229,9,20,.2), transparent 70%),
+      linear-gradient(180deg,#140505,#0a0a0a);
+    text-align:center;
+    border-top:2px solid #e50914;
+    border-bottom:2px solid #e50914;
+  }
+  .final-cta h2{
+    font-size:clamp(22px,5vw,36px);
+    font-weight:900;margin-bottom:12px;
+    line-height:1.2;
+  }
+  .final-cta p{
+    font-size:14px;color:#999;
+    max-width:500px;margin:0 auto 24px;
+    line-height:1.6;
+  }
+  .final-cta-btn{
+    display:inline-flex;align-items:center;gap:12px;
+    background:linear-gradient(135deg,#e50914,#b20710);
+    color:#fff;font-weight:900;font-size:16px;
+    padding:20px 44px;border-radius:14px;
+    border:2px solid #ff4d5a;
+    text-decoration:none;text-transform:uppercase;
+    letter-spacing:1px;
+    box-shadow:0 10px 40px rgba(229,9,20,.6);
+    transition:all .2s;
+    animation:finalCtaPulse 2s ease-in-out infinite;
+  }
+  @keyframes finalCtaPulse{
+    0%,100%{transform:scale(1)}
+    50%{transform:scale(1.03)}
+  }
+  .final-cta-btn:hover{transform:translateY(-3px) scale(1.05)}
+  .final-cta-btn i{font-size:22px}
+
+  /* FOOTER */
+  .footer-simple{
+    background:#050505;
+    padding:24px 16px;
+    text-align:center;
+    border-top:1px solid #222;
+  }
+  .footer-simple p{font-size:11px;color:#666}
+
+  /* MODAL */
+  #modal{
+    position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.95);
+    display:none;align-items:center;justify-content:center;padding:12px;
+    opacity:0;transition:opacity .2s;
+  }
+  #modal.open{display:flex;opacity:1}
+  .modal-box{
+    background:#141414;border:2px solid #e50914;border-radius:16px;
+    width:100%;max-width:800px;max-height:94vh;overflow-y:auto;
+    transform:scale(.95);transition:transform .2s;
+    box-shadow:0 0 60px rgba(229,9,20,.5);
+  }
+  #modal.open .modal-box{transform:scale(1)}
+  #modalVideo{width:100%;aspect-ratio:16/9;background:#000;display:block}
+  #modalImage{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:#000}
+
+  .video-loading{
+    position:absolute;inset:0;background:#000;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    z-index:5;gap:12px;
+  }
+  .video-spinner{
+    width:50px;height:50px;border:4px solid rgba(229,9,20,.2);
+    border-top-color:#e50914;border-radius:50%;animation:spin .8s linear infinite;
+  }
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .video-loading-text{color:#e50914;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase}
+  .video-loading-sub{color:#666;font-size:9px;margin-top:2px}
+
+  /* PAYMENT MODAL */
+  #paymentModal{
+    position:fixed;inset:0;z-index:210;background:rgba(0,0,0,.92);
+    backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;
+    padding:12px;opacity:0;transition:opacity .3s;
+  }
+  #paymentModal.open{display:flex;opacity:1}
+  .payment-box{
+    background:#141414;border:2px solid #e50914;border-radius:16px;
+    width:100%;max-width:480px;max-height:94vh;overflow-y:auto;
+    transform:translateY(20px) scale(.96);transition:transform .35s;
+    box-shadow:0 0 60px rgba(229,9,20,.5);
+  }
+  #paymentModal.open .payment-box{transform:translateY(0) scale(1)}
+
+  .payment-header{
+    background:linear-gradient(135deg,#e50914,#b20710);
+    padding:20px;text-align:center;color:#fff;position:relative;
+    border-radius:14px 14px 0 0;
+  }
+  .payment-header h3{font-size:18px;font-weight:900;margin-bottom:4px}
+  .payment-header p{font-size:12px;opacity:.9}
+  .payment-close{
+    position:absolute;top:12px;right:12px;width:32px;height:32px;
+    border-radius:50%;background:rgba(255,255,255,.2);border:0;color:#fff;
+    cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:14px;
+  }
+  .payment-close:hover{background:rgba(255,255,255,.4)}
+
+  .payment-methods{padding:16px;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+  .payment-method{
+    background:#1a1a1a;border:2px solid #222;border-radius:12px;
+    padding:16px 12px;cursor:pointer;text-align:center;
+    transition:all .2s;display:flex;flex-direction:column;align-items:center;gap:8px;
+  }
+  .payment-method:hover{border-color:#e50914;background:#1f0808;transform:translateY(-2px)}
+  .payment-method:active{transform:scale(.97)}
+  .payment-icon{
+    width:44px;height:44px;border-radius:10px;
+    display:flex;align-items:center;justify-content:center;
+    font-size:22px;color:#fff;font-weight:900;
+  }
+  .payment-icon.paypal{background:#003087}
+  .payment-icon.crypto{background:#f7931a}
+  .payment-icon.gift{background:#8b5cf6}
+  .payment-icon.card{background:#1a1a1a;border:1px solid #333}
+  .payment-icon.cashapp{background:#00d54b}
+  .payment-icon.pix{background:#32bcad}
+  .payment-name{font-size:12px;font-weight:800;color:#fff;text-transform:uppercase}
+  .payment-sub{font-size:9px;color:#666;font-weight:600}
+  .payment-footer{
+    padding:12px 16px 16px;text-align:center;
+    border-top:1px solid #222;background:#0f0f0f;
+    border-radius:0 0 14px 14px;
+  }
+  .payment-footer p{font-size:10px;color:#999;display:flex;align-items:center;justify-content:center;gap:6px}
+  .payment-footer i{color:#e50914}
+
+  /* MOBILE MENU */
+  #mobileMenu{
+    position:fixed;top:0;right:-100%;z-index:150;width:80%;max-width:300px;
+    height:100vh;background:#0a0a0a;border-left:2px solid #e50914;
+    padding:70px 20px 20px;display:flex;flex-direction:column;gap:14px;
+    transition:right .35s;
+  }
+  #mobileMenu.open{right:0}
+  #mobileMenu a{
+    color:#ddd;font-size:14px;padding:12px 0;
+    border-bottom:1px solid #222;display:flex;align-items:center;gap:10px;text-decoration:none;
+  }
+  #menuBackdrop{
+    position:fixed;inset:0;z-index:140;background:rgba(0,0,0,.7);
+    opacity:0;pointer-events:none;transition:opacity .3s;
+  }
+  #menuBackdrop.show{opacity:1;pointer-events:all}
+
+  /* TOAST */
+  .toast{
+    position:fixed;bottom:100px;left:50%;transform:translateX(-50%) translateY(20px);
+    z-index:300;background:#1a1a1a;color:#fff;border:1px solid #e50914;
+    padding:12px 20px;border-radius:10px;font-size:13px;font-weight:600;
+    opacity:0;transition:opacity .3s,transform .3s;
+    pointer-events:none;display:flex;align-items:center;gap:8px;
+  }
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  .toast i{color:#e50914}
+
+  /* LOGO */
+  .logo-text{font-weight:900;line-height:1;display:flex;flex-direction:column;gap:1px}
+  .logo-line-1{font-size:13px;color:#fff;letter-spacing:1px}
+  .logo-line-2{font-size:11px;color:#e50914;letter-spacing:1.5px}
+
+  /* SALES BUBBLE */
+  .sales-bubble{
+    position:fixed;bottom:14px;left:10px;z-index:90;
+    background:linear-gradient(135deg,#e50914,#b20710);
+    border:1px solid #ff4d5a;border-radius:12px;
+    padding:10px 12px;display:flex;align-items:center;gap:10px;
+    max-width:calc(100vw - 20px);
+    box-shadow:0 8px 28px rgba(229,9,20,.6);
+    animation:bubbleIn .45s cubic-bezier(.34,1.56,.64,1) forwards;
+    pointer-events:none;
+  }
+  @keyframes bubbleIn{from{opacity:0;transform:translateX(-120%)}to{opacity:1;transform:translateX(0)}}
+  .sales-bubble.hide{animation:bubbleOut .35s ease forwards}
+  @keyframes bubbleOut{from{opacity:1;transform:translateX(0)}to{opacity:0;transform:translateX(-120%)}}
+  .bubble-check{
+    width:32px;height:32px;background:rgba(255,255,255,.25);border-radius:50%;
+    display:flex;align-items:center;justify-content:center;font-size:14px;
+    flex-shrink:0;color:#fff;
+  }
+  .bubble-text{font-size:11px;line-height:1.35;color:#fff;flex:1;min-width:0}
+  .bubble-name{color:#fcd34d;font-weight:800}
+  .bubble-product{color:#fff;font-weight:600}
+  .bubble-time{font-size:9px;color:rgba(255,255,255,.8);flex-shrink:0;align-self:flex-start;margin-top:2px}
+
+  @media(max-width:500px){
+    .payment-methods{grid-template-columns:repeat(2,1fr);gap:8px;padding:12px}
+    .payment-method{padding:12px 8px}
+    .payment-icon{width:38px;height:38px;font-size:18px}
+    .payment-name{font-size:11px}
+    .featured-title{font-size:18px}
+    .featured-price{font-size:32px}
+    .proofs-grid{max-width:340px}
+    .btn-hero-primary,.btn-hero-secondary{width:100%}
+    .hero-stats{gap:10px}
+    .hero-stat{padding:8px 12px;min-width:75px}
+    .hero-stat-num{font-size:16px}
+  }
+</style>
+</head>
+<body>
+
+<!-- URGENCY BAR -->
+<div class="urgency-bar">
+  <i class="fa-solid fa-fire"></i>
+  <span>LIMITED TIME OFFER</span>
+  <div class="urgency-timer">
+    <i class="fa-solid fa-clock" style="font-size:9px"></i>
+    <span id="countdown">15:00</span>
+  </div>
+  <span>• 20% OFF ENDS SOON</span>
+</div>
+
+<!-- HEADER -->
+<header id="mainHeader" class="sticky top-0 z-50 bg-dark/95 backdrop-blur-md border-b-2 border-red">
+  <div class="max-w-7xl mx-auto px-4 py-2.5 flex items-center justify-between">
+    <a href="#" class="logo-text">
+      <span class="logo-line-1">PREMIUM CONTENT</span>
+      <span class="logo-line-2">VAULT</span>
+    </a>
+    <div class="flex items-center gap-2">
+      <button id="menuBtn" class="w-9 h-9 rounded-full bg-dark-soft border border-red/40 flex items-center justify-center text-red md:hidden" aria-label="Menu">
+        <i class="fa-solid fa-bars text-sm"></i>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- MOBILE MENU -->
+<div id="menuBackdrop"></div>
+<div id="mobileMenu">
+  <a href="#catalog"><i class="fa-solid fa-layer-group w-5 text-red"></i> Catalog</a>
+  <a href="#benefits"><i class="fa-solid fa-star w-5 text-red"></i> Why Choose Us</a>
+  <a href="#proofs"><i class="fa-solid fa-image w-5 text-red"></i> Proofs</a>
+  <a href="#faq"><i class="fa-solid fa-question-circle w-5 text-red"></i> FAQ</a>
+  <a href="#" id="mobileShuffle"><i class="fa-solid fa-shuffle w-5 text-red"></i> Shuffle</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-badge">
+      <i class="fa-solid fa-bolt"></i>
+      INSTANT ACCESS • TRUSTED BY 5,000+
+    </div>
+    
+    <h1>
+      Unlock <span class="highlight">Premium</span><br>
+      Content Vault
+    </h1>
+    
+    <p class="hero-subtitle">
+      Access 19+ exclusive packs with instant delivery. No waiting, no hassle — just premium content delivered straight to your Telegram.
+    </p>
+
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="hero-stat-num">5,000+</div>
+        <div class="hero-stat-label">Customers</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">19</div>
+        <div class="hero-stat-label">Packs</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">24/7</div>
+        <div class="hero-stat-label">Support</div>
+      </div>
+    </div>
+
+    <div class="hero-cta-group">
+      <a href="#catalog" class="btn-hero-primary">
+        <i class="fa-solid fa-rocket"></i>
+        Get Instant Access
+      </a>
+      <a href="#proofs" class="btn-hero-secondary">
+        <i class="fa-solid fa-image"></i>
+        View Proofs
+      </a>
+    </div>
+
+    <div class="trust-row">
+      <div class="trust-item">
+        <i class="fa-solid fa-check-circle"></i>
+        Verified Seller
+      </div>
+      <div class="trust-item">
+        <i class="fa-solid fa-lock"></i>
+        Secure Payment
+      </div>
+      <div class="trust-item">
+        <i class="fa-solid fa-bolt"></i>
+        Instant Delivery
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CATALOG -->
+<main id="catalog" class="max-w-7xl mx-auto px-3 md:px-6 py-6">
+  <div id="featuredContainer"><div class="featured-card" data-id="100"><span class="featured-badge"><i class="fa-solid fa-crown"></i> BEST SELLER</span><div class="featured-image"><div class="img-placeholder" id="featuredPlaceholder" style="display: flex;"><div class="icon"><i class="fa-solid fa-film"></i></div><div class="label">PREMIUM</div><div class="sublabel">CONTENT</div></div><img src="" alt="ALL CONTENT" loading="eager" decoding="async" style="display:none" id="featuredImg" draggable="false"><div class="play-overlay"><div class="play-btn"><i class="fa-solid fa-play"></i></div></div></div><div class="featured-body"><div class="flex items-center gap-2"><span class="discount-tag">-20%</span><span class="flex items-center gap-1 text-[10px] text-gray-400 font-bold"><i class="fa-solid fa-eye text-red"></i> 1079 views</span></div><h2 class="featured-title">ALL CONTENT</h2><p class="featured-desc">ALL CONTENT — 1.5TB.</p><div class="featured-stats"><span class="flex items-center gap-1.5"><i class="fa-solid fa-eye"></i> 1079 views</span><span class="flex items-center gap-1.5"><i class="fa-solid fa-cart-shopping"></i> 142 sold</span><span class="flex items-center gap-1.5"><i class="fa-solid fa-bolt"></i> Instant</span></div><div class="featured-price-row"><span class="featured-price">$180</span><span class="featured-price-old">$225.00</span><span class="featured-save">SAVE $45.00</span></div><button class="featured-buy" data-buy="100"><i class="fa-solid fa-credit-card"></i> Pay Now — Instant Access</button></div></div></div>
+
+  <div class="flex items-center justify-between mb-4">
+    <h2 class="text-base md:text-xl font-black flex items-center gap-2 text-white">
+      <i class="fa-solid fa-fire text-red"></i> All Packs
+    </h2>
+    <button id="shuffleBtn" class="flex items-center gap-1.5 bg-dark-soft border border-red/40 text-red text-xs font-bold px-3 py-2 rounded-lg">
+      <i class="fa-solid fa-shuffle"></i> <span class="hidden sm:inline">Shuffle</span>
+    </button>
+  </div>
+
+  <div id="grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4"><div class="card" data-id="9" style="animation-delay:0s"><div class="card-image"><div class="img-placeholder" id="ph-9" style="display: flex;"><div class="icon"><i class="fa-solid fa-film"></i></div><div class="label">PREMIUM</div><div class="sublabel">CONTENT</div></div><img src="" alt="BLACKMAIL" loading="eager" decoding="async" style="display:none" id="img-9" draggable="false"><span class="badge-preview "><i class="fa-solid fa-play" style="font-size:8px"></i> Preview</span><span class="badge-views"><i class="fa-solid fa-eye"></i> 500</span><div class="play-overlay"><div class="play-btn "><i class="fa-solid fa-play"></i></div></div></div><div class="card-body"><div class="card-block-title"><div class="card-title-row"><h3 class="card-title">BLACKMAIL</h3><span class="discount-tag">-20%</span></div></div><div class="card-block-desc"><p class="card-desc">58GB.</p></div><div class="card-block-stats"><div class="stat-item"><i class="fa-solid fa-eye"></i> <span>500 views</span></div><div class="stat-item"><i class="fa-solid fa-cart-shopping"></i> <span>43 sold</span></div></div><div class="card-block-price"><div><div class="price-label">Price</div><div class="price-row"><span class="card-price">$55</span><span class="card-price-old">$68.75</span></div></div><div class="save-badge">SAVE $13.75</div></div><div class="card-block-action"><button class="btn-buy" data-buy="9"><i class="fa-solid fa-credit-card"></i> Pay Now</button></div></div></div><div class="card" data-id="12" style="animation-delay:0.03s"><div class="card-image"><div class="img-placeholder" id="ph-12" style="display: flex;"><div class="icon"><i class="fa-solid fa-film"></i></div><div class="label">PREMIUM</div><div class="sublabel">CONTENT</div></div><img src="" alt="AYUMI" loading="eager" decoding="async" style="display:none" id="img-12" draggable="false"><span class="badge-preview "><i class="fa-solid fa-play" style="font-size:8px"></i> Preview</span><span class="badge-views"><i class="fa-solid fa-eye"></i> 637</span><div class="play-overlay"><div class="play-btn "><i class="fa-solid fa-play"></i></div></div></div><div class="card-body"><div class="card-block-title"><div class="card-title-row"><h3 class="card-title">AYUMI</h3><span class="discount-tag">-20%</span></div></div><div class="card-block-desc"><p class="card-desc">10GB</p></div><div class="card-block-stats"><div class="stat-item"><i class="fa-solid fa-eye"></i> <span>637 views</span></div><div class="stat-item"><i class="fa-solid fa-cart-shopping"></i> <span>14 sold</span></div></div><div class="card-block-price"><div><div class="price-label">Price</div><div class="price-row"><span class="card-price">$25</span><span class="card-price-old">$31.25</span></div></div><div class="save-badge">SAVE $6.25</div></div><div class="card-block-action"><button class="btn-buy" data-buy="12"><i class="fa-solid fa-credit-card"></i> Pay Now</button></div></div></div><div class="card" data-id="10" style="animation-delay:0.06s"><div class="card-image"><div class="img-placeholder" id="ph-10" style="display: flex;"><div class="icon"><i class="fa-solid fa-film"></i></div><div class="label">PREMIUM</div><div class="sublabel">CONTENT</div></div><img src="" alt="RAPE" loading="eager" decoding="async" style="display:none" id="img-10" draggable="false"><span class="badge-preview "><i class="fa-solid fa-play" style="font-size:8px"></i> Preview</span><span class="badge-views"><i class="fa-solid fa-eye"></i> 294</span><div class="play-overlay"><div class="play-btn "><i class="fa-solid fa-play"></i></div></div></div><div class="card-body"><div class="card-block-title"><div class="card-title-row"><h3 class="card-title">RAPE</h3><span class="discount-tag">-20%</span></div></div><div class="card-block-desc"><p class="card-desc">9.8GB.</p></div><div class="card-block-stats"><div class="stat-item"><i class="fa-solid fa-eye"></i> <span>294 views</span></div><div class="stat-item"><i class="fa-solid fa-cart-shopping"></i> <span>5 sold</span></div></div><div class="card-block-price"><div><div class="price-label">Price</div><div class="price-row"><span class="card-price">$40</span><span class="card-price-old">$50.00</span></div></div><div class="save-badge">SAVE $10.00</div></div><div class="card-block-action"><button class="btn-buy" data-buy="10"><i class="fa-solid fa-credit-card"></i> Pay Now</button></div></div></div><div class="card" data-id="13" style="animation-delay:0.09s"><div class="card-image"><div class="img-placeholder" id="ph-13" style="display: flex;"><div class="icon"><i class="fa-solid fa-film"></i></div><div class="label">PREMIUM</div><div class="sublabel">CONTENT</div></div><img src="" alt="DESIREE GARCIA" loading="eager" decoding="async" style="display:none" id="img-13" draggable="false"><span class="badge-preview "><i class="fa-solid fa-play" style="font-size:8px"></i> Preview</span><span class="badge-views"><i class="fa-solid fa-eye"></i> 363</span><div class="play-overlay"><div class="play-btn "><i class="fa-solid fa-play"></i></div></div></div><div class="card-body"><div class="card-block-title"><div class="card-title-row"><h3 class="card-title">DESIREE GARCIA</h3><span class="discount-tag">-20%</span></div></div><div class="card-block-desc"><p class="card-desc">2.5GB.</p></div><div class="card-block-stats"><div class="stat-item"><i class="fa-solid fa-eye"></i> <span>363 views</span></div><div class="stat-item"><i class="fa-solid fa-cart-shopping"></i> <span>43 sold</span></div></div><div class="card-block-price"><div><div class="price-label">Price</div><div class="price-row"><span class="card-price">$25</span><span class="card-price-old">$31.25</span></div></div><div class="save-badge">SAVE $6.25</div></div><div class="card-block-action"><button class="btn-buy" data-buy="13"><i class="fa-solid fa-credit-card"></i> Pay Now</button></div></div></div><div class="card" data-id="1" style="animation-delay:0.12s"><div class="card-image"><div class="img-placeholder" id="ph-1" style="display: flex;"><div class="icon"><i class="fa-solid fa-film"></i></div><div class="label">PREMIUM</div><div class="sublabel">CONTENT</div></div><img src="" alt="CP 1-2" loading="eager" decoding="async" style="display:none" id="img-1" draggable="false"><span class="badge-preview "><i class="fa-solid fa-play" style="font-size:8px"></i> Preview</span><span class="badge-views"><i class="fa-solid fa-eye"></i> 499</span><div class="play-overlay"><div class="play-btn "><i class="fa-solid fa-play"></i></div></div></div><div class="card-body"><div class="card-block-title"><div class="card-title-row"><h3 class="card-title">CP 1-2</h3><span class="discount-tag">-20%</span></div></div><div class="card-block-desc"><p class="card-desc">8GB .</p></div><div class="card-block-stats"><div class="stat-item"><i class="fa-solid fa-eye"></i> <span>499 views</span></div><div class="stat-item"><i class="fa-solid fa-cart-shopping"></i> <span>28 sold</span></div></div><div class="card-block-price"><div><div class="price-label">Price</div><div class="price-row"><span class="card-price">$35</span><span class="card-price-old">$43.75</span></div></div><div class="save-badge">SAVE $8.75</div></div><div class="card-block-action"><button class="btn-buy" data-buy="1"><i class="fa-solid fa-credit-card"></i> Pay Now</button></div></div></div><div class="card" data-id="11" style="animation-delay:0.15s"><div class="card-image"><div class="img-placeholder" id="ph-11" style="display: flex;"><div class="icon"><i class="fa-solid fa-film"></i></div><div class="label">PREMIUM</div><div class="sublabel">CONTENT</div></div><img src="" alt="TEENS 13-17" loading="eager" decoding="async" style="display:none" id="img-11" draggable="false"><span class="badge-preview "><i class="fa-solid fa-play" style="font-size:8px"></i> Preview</span><span class="badge-views"><i class="fa-solid fa-eye"></i> 174</span><div class="play-overlay"><div class="play-btn "><i class="fa-solid fa-play"></i></div></div></div><div class="card-body"><div class="card-block-title"><div class="card-title-row"><h3 class="card-title">TEENS 13-17</h3><span class="discount-tag">-20%</span></div></div><div class="card-block-desc"><p class="card-desc">13GB.</p></div><div class="card-block-stats"><div class="stat-item"><i class="fa-solid fa-eye"></i> <span>174 views</span></div><div class="stat-item"><i class="fa-solid fa-cart-shopping"></i> <span>41 sold</span></div></div><div class="card-block-price"><div><div class="price-label">Price</div><div class="price-row"><span class="card-price">$30</span><span class="card-price-old">$37.50</span></div></div><div class="save-badge">SAVE $7.50</div></div><div class="card-block-action"><button class="btn-buy" data-buy="11"><i class="fa-solid fa-credit-card"></i> Pay Now</button></div></div></div><div class="card" data-id="3" style="animation-delay:0.18s"><div class="card-image"><div class="img-placeholder" id="ph-3" style="display: flex;"><div class="icon"><i class="fa-solid fa-film"></i></div><div class="label">PREMIUM</div><div class="sublabel">CONTENT</div></div><img src="" alt="FATHER AND DAUGH" loading="lazy" decoding="async" style="display:none" id="img-3" draggable="false"><span class="badge-preview "><i class="fa-solid fa-play" style="font-size:8px"></i> Preview</span><span class="badge-views"><i class="fa-solid fa-eye"></i> 138</span><div class="play-overlay"><div class="play-btn "><i class="fa-solid fa-play"></i></div></div></div><div class="card-body"><div class="card-block-title"><div class="card-title-row"><h3 class="card-title">FATHER AND DAUGH</h3><span class="discount-tag">-20%</span></div></div><div class="card-block-desc"><p class="card-desc">5.8GB.</p></div><div class="card-block-stats"><div class="stat-item"><i class="fa-solid fa-eye"></i> <span>138 views</span></div><div class="stat-item"><i class="fa-solid fa-cart-shopping"></i> <span>13 sold</span></div></div><div class="card-block-price"><div><div class="price-label">Price</div><div class="price-row"><span class="card-price">$30</span><span class="card-price-old">$37.50</span></div></div><div class="save-badge">SAVE $7.50</div></div><div class="card-block-action"><button class="btn-buy" data-buy="3"><i class="fa-solid fa-credit-card"></i> Pay Now</button></div></div></div><div class="card" data-id="17" style="animation-delay:0.21s"><div class="card-image"><div class="img-placeholder" id="ph-17" style="display: flex;"><div class="icon"><i class="fa-solid fa-film"></i></div><div class="label">PREMIUM</div><div class="sublabel">CONTENT</div></div><img src="" alt="ALL CP " loading="lazy" decoding="async" style="display:none" id="img-17" draggable="false"><span class="badge-preview no-video"><i class="fa-solid fa-image" style="font-size:8px"></i> Photo</span><span class="badge-views"><i class="fa-solid fa-eye"></i> 999</span><div class="play-overlay"><div class="play-btn photo-icon"><i class="fa-solid fa-image"></i></div></div></div><div class="card-body"><div class="card-block-title"><div class="card-title-row"><h3 class="card-title">ALL CP </h3><span class="discount-tag">-20%</span></div></div><div class="card-block-desc"><p class="card-desc">200GB.</p></div><div class="card-block-stats"><div class="stat-item"><i class="fa-solid fa-eye"></i> <span>999 views</span></div><div class="stat-item"><i class="fa-solid fa-cart-shopping"></i> <span>9 sold</span></div></div><div class="card-block-price"><div><div class="price-label">Price</div><div class="price-row"><span class="card-price">$95</span><span class="card-price-old">$118.75</span></div></div><div class="save-badge">SAVE $23.75</div></div><div class="card-block-action"><button class="btn-buy" data-buy="17"><i class="fa-solid fa-credit-card"></i> Pay Now</button></div></div></div><div class="card" data-id="2" style="animation-delay:0.24s"><div class="card-image"><div class="img-placeholder" id="ph-2" style="display: flex;"><div class="icon"><i class="fa-solid fa-film"></i></div><div class="label">PREMIUM</div><div class="sublabel">CONTENT</div></div><img src="" alt="PREMIUM CP" loading="lazy" decoding="async" style="display:none" id="img-2" draggable="false"><span class="badge-preview "><i class="fa-solid fa-play" style="font-size:8px"></i> Preview</span><span class="badge-views"><i class="fa-solid fa-eye"></i> 857</span><div class="play-overlay"><div class="play-btn "><i class="fa-solid fa-play"></i></div></div></div><div class="card-body"><div class="card-block-title"><div class="card-title-row"><h3 class="card-title">PREMIUM CP</h3><span class="discount-tag">-20%</span></div></div><div class="card-block-desc"><p class="card-desc">22GB.</p></div><div class="card-block-stats"><div class="stat-item"><i class="fa-solid fa-eye"></i> <span>857 views</span></div><div class="stat-item"><i class="fa-solid fa-cart-shopping"></i> <span>33 sold</span></div></div><div class="card-block-price"><div><div class="price-label">Price</div><div class="price-row"><span class="card-price">$30</span><span class="card-price-old">$37.50</span></div></div><div class="save-badge">SAVE $7.50</div></div><div class="card-block-action"><button class="btn-buy" data-buy="2"><i class="fa-solid fa-credit-card"></i> Pay Now</button></div></div></div><div class="card" data-id="21" style="animation-delay:0.27s"><div class="card-image"><div class="img-placeholder" id="ph-21" style="display: flex;"><div class="icon"><i class="fa-solid fa-film"></i></div><div class="label">PREMIUM</div><div class="sublabel">CONTENT</div></div><img src="" alt="ANXIOUS PANDA" loading="lazy" decoding="async" style="display:none" id="img-21" draggable="false"><span class="badge-preview "><i class="fa-solid fa-play" style="font-size:8px"></i> Preview</span><span class="badge-views"><i class="fa-solid fa-eye"></i> 167</span><div class="play-overlay"><div class="play-btn "><i class="fa-solid fa-play"></i></div></div></div><div class="card-body"><div class="card-block-title"><div class="card-title-row"><h3 class="card-title">ANXIOUS PANDA</h3><span class="discount-tag">-20%</span></div></div><div class="card-block-desc"><p class="card-desc">100GB.</p></div><div class="card-block-stats"><div class="stat-item"><i class="fa-solid fa-eye"></i> <span>167 views</span></div><div class="stat-item"><i class="fa-solid fa-cart-shopping"></i> <span>26 sold</span></div></div><div class="card-block-price"><div><div class="price-label">Price</div><div class="price-row"><span class="card-price">$55</span><span class="card-price-old">$68.75</span></div></div><div class="save-badge">SAVE $13.75</div></div><div class="card-block-action"><button class="btn-buy" data-buy="21"><i class="fa-solid fa-credit-card"></i> Pay Now</button></div></div></div><div class="card" data-id="7" style="animation-delay:0.3s"><div class="card-image"><div class="img-placeholder" id="ph-7" style="display: flex;"><div class="icon"><i class="fa-solid fa-film"></i></div><div class="label">PREMIUM</div><div class="sublabel">CONTENT</div></div><img src="" alt="GAY CP" loading="lazy" decoding="async" style="display:none" id="img-7" draggable="false"><span class="badge-preview "><i class="fa-solid fa-play" style="font-size:8px"></i> Preview</span><span class="badge-views"><i class="fa-solid fa-eye"></i> 190</span><div class="play-overlay"><div class="play-btn "><i class="fa-solid fa-play"></i></div></div></div><div class="card-body"><div class="card-block-title"><div class="card-title-row"><h3 class="card-title">GAY CP</h3><span class="discount-tag">-20%</span></div></div><div class="card-block-desc"><p class="card-desc">3.5GB.</p></div><div class="card-block-stats"><div class="stat-item"><i class="fa-solid fa-eye"></i> <span>190 views</span></div><div class="stat-item"><i class="fa-solid fa-cart-shopping"></i> <span>26 sold</span></div></div><div class="card-block-price"><div><div class="price-label">Price</div><div class="price-row"><span class="card-price">$30</span><span class="card-price-old">$37.50</span></div></div><div class="save-badge">SAVE $7.50</div></div><div class="card-block-action"><button class="btn-buy" data-buy="7"><i class="fa-solid fa-credit-card"></i> Pay Now</button></div></div></div><div class="card" data-id="18" style="animation-delay:0.3s"><div class="card-image"><div class="img-placeholder" id="ph-18" style="display: flex;"><div class="icon"><i class="fa-solid fa-film"></i></div><div class="label">PREMIUM</div><div class="sublabel">CONTENT</div></div><img src="" alt="ALL TEENS " loading="lazy" decoding="async" style="display:none" id="img-18" draggable="false"><span class="badge-preview no-video"><i class="fa-solid fa-image" style="font-size:8px"></i> Photo</span><span class="badge-views"><i class="fa-solid fa-eye"></i> 395</span><div class="play-overlay"><div class="play-btn photo-icon"><i class="fa-solid fa-image"></i></div></div></div><div class="card-body"><div class="card-block-title"><div class="card-title-row"><h3 class="card-title">ALL TEENS </h3><span class="discount-tag">-20%</span></div></div><div class="card-block-desc"><p class="card-desc">500GB.</p></div><div class="card-block-stats"><div class="stat-item"><i class="fa-solid fa-eye"></i> <span>395 views</span></div><div class="stat-item"><i class="fa-solid fa-cart-shopping"></i> <span>49 sold</span></div></div><div class="card-block-price"><div><div class="price-label">Price</div><div class="price-row"><span class="card-price">$90</span><span class="card-price-old">$112.50</span></div></div><div class="save-badge">SAVE $22.50</div></div><div class="card-block-action"><button class="btn-buy" data-buy="18"><i class="fa-solid fa-credit-card"></i> Pay Now</button></div></div></div><div class="card" data-id="19" style="animation-delay:0.3s"><div class="card-image"><div class="img-placeholder" id="ph-19" style="display: flex;"><div class="icon"><i class="fa-solid fa-film"></i></div><div class="label">PREMIUM</div><div class="sublabel">CONTENT</div></div><img src="" alt="VIP CHANNEL" loading="lazy" decoding="async" style="display:none" id="img-19" draggable="false"><span class="badge-preview "><i class="fa-solid fa-play" style="font-size:8px"></i> Preview</span><span class="badge-views"><i class="fa-solid fa-eye"></i> 309</span><div class="play-overlay"><div class="play-btn "><i class="fa-solid fa-play"></i></div></div></div><div class="card-body"><div class="card-block-title"><div class="card-title-row"><h3 class="card-title">VIP CHANNEL</h3><span class="discount-tag">-20%</span></div></div><div class="card-block-desc"><p class="card-desc">BEST VIP CHANNEL.</p></div><div class="card-block-stats"><div class="stat-item"><i class="fa-solid fa-eye"></i> <span>309 views</span></div><div class="stat-item"><i class="fa-solid fa-cart-shopping"></i> <span>26 sold</span></div></div><div class="card-block-price"><div><div class="price-label">Price</div><div class="price-row"><span class="card-price">$40</span><span class="card-price-old">$50.00</span></div></div><div class="save-badge">SAVE $10.00</div></div><div class="card-block-action"><button class="btn-buy" data-buy="19"><i class="fa-solid fa-credit-card"></i> Pay Now</button></div></div></div><div class="card" data-id="15" style="animation-delay:0.3s"><div class="card-image"><div class="img-placeholder" id="ph-15" style="display: flex;"><div class="icon"><i class="fa-solid fa-film"></i></div><div class="label">PREMIUM</div><div class="sublabel">CONTENT</div></div><img src="" alt="TEENS CP" loading="lazy" decoding="async" style="display:none" id="img-15" draggable="false"><span class="badge-preview "><i class="fa-solid fa-play" style="font-size:8px"></i> Preview</span><span class="badge-views"><i class="fa-solid fa-eye"></i> 921</span><div class="play-overlay"><div class="play-btn "><i class="fa-solid fa-play"></i></div></div></div><div class="card-body"><div class="card-block-title"><div class="card-title-row"><h3 class="card-title">TEENS CP</h3><span class="discount-tag">-20%</span></div></div><div class="card-block-desc"><p class="card-desc">6.4GB.</p></div><div class="card-block-stats"><div class="stat-item"><i class="fa-solid fa-eye"></i> <span>921 views</span></div><div class="stat-item"><i class="fa-solid fa-cart-shopping"></i> <span>44 sold</span></div></div><div class="card-block-price"><div><div class="price-label">Price</div><div class="price-row"><span class="card-price">$45</span><span class="card-price-old">$56.25</span></div></div><div class="save-badge">SAVE $11.25</div></div><div class="card-block-action"><button class="btn-buy" data-buy="15"><i class="fa-solid fa-credit-card"></i> Pay Now</button></div></div></div><div class="card" data-id="8" style="animation-delay:0.3s"><div class="card-image"><div class="img-placeholder" id="ph-8" style="display: flex;"><div class="icon"><i class="fa-solid fa-film"></i></div><div class="label">PREMIUM</div><div class="sublabel">CONTENT</div></div><img src="" alt="NEW AMELIA" loading="lazy" decoding="async" style="display:none" id="img-8" draggable="false"><span class="badge-preview "><i class="fa-solid fa-play" style="font-size:8px"></i> Preview</span><span class="badge-views"><i class="fa-solid fa-eye"></i> 145</span><div class="play-overlay"><div class="play-btn "><i class="fa-solid fa-play"></i></div></div></div><div class="card-body"><div class="card-block-title"><div class="card-title-row"><h3 class="card-title">NEW AMELIA</h3><span class="discount-tag">-20%</span></div></div><div class="card-block-desc"><p class="card-desc">2GB.</p></div><div class="card-block-stats"><div class="stat-item"><i class="fa-solid fa-eye"></i> <span>145 views</span></div><div class="stat-item"><i class="fa-solid fa-cart-shopping"></i> <span>17 sold</span></div></div><div class="card-block-price"><div><div class="price-label">Price</div><div class="price-row"><span class="card-price">$25</span><span class="card-price-old">$31.25</span></div></div><div class="save-badge">SAVE $6.25</div></div><div class="card-block-action"><button class="btn-buy" data-buy="8"><i class="fa-solid fa-credit-card"></i> Pay Now</button></div></div></div><div class="card" data-id="5" style="animation-delay:0.3s"><div class="card-image"><div class="img-placeholder" id="ph-5" style="display: flex;"><div class="icon"><i class="fa-solid fa-film"></i></div><div class="label">PREMIUM</div><div class="sublabel">CONTENT</div></div><img src="" alt="CP 3-4" loading="lazy" decoding="async" style="display:none" id="img-5" draggable="false"><span class="badge-preview "><i class="fa-solid fa-play" style="font-size:8px"></i> Preview</span><span class="badge-views"><i class="fa-solid fa-eye"></i> 909</span><div class="play-overlay"><div class="play-btn "><i class="fa-solid fa-play"></i></div></div></div><div class="card-body"><div class="card-block-title"><div class="card-title-row"><h3 class="card-title">CP 3-4</h3><span class="discount-tag">-20%</span></div></div><div class="card-block-desc"><p class="card-desc">15GB.</p></div><div class="card-block-stats"><div class="stat-item"><i class="fa-solid fa-eye"></i> <span>909 views</span></div><div class="stat-item"><i class="fa-solid fa-cart-shopping"></i> <span>46 sold</span></div></div><div class="card-block-price"><div><div class="price-label">Price</div><div class="price-row"><span class="card-price">$40</span><span class="card-price-old">$50.00</span></div></div><div class="save-badge">SAVE $10.00</div></div><div class="card-block-action"><button class="btn-buy" data-buy="5"><i class="fa-solid fa-credit-card"></i> Pay Now</button></div></div></div><div class="card" data-id="4" style="animation-delay:0.3s"><div class="card-image"><div class="img-placeholder" id="ph-4" style="display: flex;"><div class="icon"><i class="fa-solid fa-film"></i></div><div class="label">PREMIUM</div><div class="sublabel">CONTENT</div></div><img src="" alt="MOM AND SON" loading="lazy" decoding="async" style="display:none" id="img-4" draggable="false"><span class="badge-preview "><i class="fa-solid fa-play" style="font-size:8px"></i> Preview</span><span class="badge-views"><i class="fa-solid fa-eye"></i> 795</span><div class="play-overlay"><div class="play-btn "><i class="fa-solid fa-play"></i></div></div></div><div class="card-body"><div class="card-block-title"><div class="card-title-row"><h3 class="card-title">MOM AND SON</h3><span class="discount-tag">-20%</span></div></div><div class="card-block-desc"><p class="card-desc">10.5GB.</p></div><div class="card-block-stats"><div class="stat-item"><i class="fa-solid fa-eye"></i> <span>795 views</span></div><div class="stat-item"><i class="fa-solid fa-cart-shopping"></i> <span>11 sold</span></div></div><div class="card-block-price"><div><div class="price-label">Price</div><div class="price-row"><span class="card-price">$35</span><span class="card-price-old">$43.75</span></div></div><div class="save-badge">SAVE $8.75</div></div><div class="card-block-action"><button class="btn-buy" data-buy="4"><i class="fa-solid fa-credit-card"></i> Pay Now</button></div></div></div><div class="card" data-id="20" style="animation-delay:0.3s"><div class="card-image"><div class="img-placeholder" id="ph-20" style="display: flex;"><div class="icon"><i class="fa-solid fa-film"></i></div><div class="label">PREMIUM</div><div class="sublabel">CONTENT</div></div><img src="" alt="TEENS BLOWJHOB" loading="lazy" decoding="async" style="display:none" id="img-20" draggable="false"><span class="badge-preview "><i class="fa-solid fa-play" style="font-size:8px"></i> Preview</span><span class="badge-views"><i class="fa-solid fa-eye"></i> 864</span><div class="play-overlay"><div class="play-btn "><i class="fa-solid fa-play"></i></div></div></div><div class="card-body"><div class="card-block-title"><div class="card-title-row"><h3 class="card-title">TEENS BLOWJHOB</h3><span class="discount-tag">-20%</span></div></div><div class="card-block-desc"><p class="card-desc">6.5GB.</p></div><div class="card-block-stats"><div class="stat-item"><i class="fa-solid fa-eye"></i> <span>864 views</span></div><div class="stat-item"><i class="fa-solid fa-cart-shopping"></i> <span>24 sold</span></div></div><div class="card-block-price"><div><div class="price-label">Price</div><div class="price-row"><span class="card-price">$40</span><span class="card-price-old">$50.00</span></div></div><div class="save-badge">SAVE $10.00</div></div><div class="card-block-action"><button class="btn-buy" data-buy="20"><i class="fa-solid fa-credit-card"></i> Pay Now</button></div></div></div><div class="card" data-id="16" style="animation-delay:0.3s"><div class="card-image"><div class="img-placeholder" id="ph-16" style="display: flex;"><div class="icon"><i class="fa-solid fa-film"></i></div><div class="label">PREMIUM</div><div class="sublabel">CONTENT</div></div><img src="" alt="SIS AND BRO" loading="lazy" decoding="async" style="display:none" id="img-16" draggable="false"><span class="badge-preview "><i class="fa-solid fa-play" style="font-size:8px"></i> Preview</span><span class="badge-views"><i class="fa-solid fa-eye"></i> 976</span><div class="play-overlay"><div class="play-btn "><i class="fa-solid fa-play"></i></div></div></div><div class="card-body"><div class="card-block-title"><div class="card-title-row"><h3 class="card-title">SIS AND BRO</h3><span class="discount-tag">-20%</span></div></div><div class="card-block-desc"><p class="card-desc">2 FOLDER LIZZY AND IVANKA 32GB.</p></div><div class="card-block-stats"><div class="stat-item"><i class="fa-solid fa-eye"></i> <span>976 views</span></div><div class="stat-item"><i class="fa-solid fa-cart-shopping"></i> <span>52 sold</span></div></div><div class="card-block-price"><div><div class="price-label">Price</div><div class="price-row"><span class="card-price">$40</span><span class="card-price-old">$50.00</span></div></div><div class="save-badge">SAVE $10.00</div></div><div class="card-block-action"><button class="btn-buy" data-buy="16"><i class="fa-solid fa-credit-card"></i> Pay Now</button></div></div></div><div class="card" data-id="6" style="animation-delay:0.3s"><div class="card-image"><div class="img-placeholder" id="ph-6" style="display: flex;"><div class="icon"><i class="fa-solid fa-film"></i></div><div class="label">PREMIUM</div><div class="sublabel">CONTENT</div></div><img src="" alt="BLACK " loading="lazy" decoding="async" style="display:none" id="img-6" draggable="false"><span class="badge-preview "><i class="fa-solid fa-play" style="font-size:8px"></i> Preview</span><span class="badge-views"><i class="fa-solid fa-eye"></i> 257</span><div class="play-overlay"><div class="play-btn "><i class="fa-solid fa-play"></i></div></div></div><div class="card-body"><div class="card-block-title"><div class="card-title-row"><h3 class="card-title">BLACK </h3><span class="discount-tag">-20%</span></div></div><div class="card-block-desc"><p class="card-desc">5GB.</p></div><div class="card-block-stats"><div class="stat-item"><i class="fa-solid fa-eye"></i> <span>257 views</span></div><div class="stat-item"><i class="fa-solid fa-cart-shopping"></i> <span>5 sold</span></div></div><div class="card-block-price"><div><div class="price-label">Price</div><div class="price-row"><span class="card-price">$30</span><span class="card-price-old">$37.50</span></div></div><div class="save-badge">SAVE $7.50</div></div><div class="card-block-action"><button class="btn-buy" data-buy="6"><i class="fa-solid fa-credit-card"></i> Pay Now</button></div></div></div><div class="card" data-id="14" style="animation-delay:0.3s"><div class="card-image"><div class="img-placeholder" id="ph-14" style="display: flex;"><div class="icon"><i class="fa-solid fa-film"></i></div><div class="label">PREMIUM</div><div class="sublabel">CONTENT</div></div><img src="" alt="DARKZADIE" loading="lazy" decoding="async" style="display:none" id="img-14" draggable="false"><span class="badge-preview "><i class="fa-solid fa-play" style="font-size:8px"></i> Preview</span><span class="badge-views"><i class="fa-solid fa-eye"></i> 793</span><div class="play-overlay"><div class="play-btn "><i class="fa-solid fa-play"></i></div></div></div><div class="card-body"><div class="card-block-title"><div class="card-title-row"><h3 class="card-title">DARKZADIE</h3><span class="discount-tag">-20%</span></div></div><div class="card-block-desc"><p class="card-desc">9GB</p></div><div class="card-block-stats"><div class="stat-item"><i class="fa-solid fa-eye"></i> <span>793 views</span></div><div class="stat-item"><i class="fa-solid fa-cart-shopping"></i> <span>23 sold</span></div></div><div class="card-block-price"><div><div class="price-label">Price</div><div class="price-row"><span class="card-price">$30</span><span class="card-price-old">$37.50</span></div></div><div class="save-badge">SAVE $7.50</div></div><div class="card-block-action"><button class="btn-buy" data-buy="14"><i class="fa-solid fa-credit-card"></i> Pay Now</button></div></div></div></div>
+</main>
+
+<!-- BENEFITS -->
+<section id="benefits" class="benefits-section">
+  <h2 class="benefits-title">Why Choose <span style="color:#e50914">Us?</span></h2>
+  <p class="benefits-subtitle">Thousands of happy customers. Zero complaints. 100% satisfaction rate.</p>
+  
+  <div class="benefits-grid">
+    <div class="benefit-card">
+      <div class="benefit-icon"><i class="fa-solid fa-bolt"></i></div>
+      <div class="benefit-title">Instant Delivery</div>
+      <div class="benefit-desc">Receive your content in seconds after payment. No delays, no waiting.</div>
+    </div>
+    
+    <div class="benefit-card">
+      <div class="benefit-icon"><i class="fa-solid fa-lock"></i></div>
+      <div class="benefit-title">100% Secure</div>
+      <div class="benefit-desc">Your payment and personal data are fully protected. Zero risk.</div>
+    </div>
+    
+    <div class="benefit-card">
+      <div class="benefit-icon"><i class="fa-solid fa-headset"></i></div>
+      <div class="benefit-title">24/7 Support</div>
+      <div class="benefit-desc">Our team is always online to help you with any questions.</div>
+    </div>
+    
+    <div class="benefit-card">
+      <div class="benefit-icon"><i class="fa-solid fa-shield-halved"></i></div>
+      <div class="benefit-title">Verified Seller</div>
+      <div class="benefit-desc">5,000+ successful transactions with verified proofs of delivery.</div>
+    </div>
+    
+    <div class="benefit-card">
+      <div class="benefit-icon"><i class="fa-solid fa-gift"></i></div>
+      <div class="benefit-title">Exclusive Content</div>
+      <div class="benefit-desc">Access premium packs you won't find anywhere else online.</div>
+    </div>
+    
+    <div class="benefit-card">
+      <div class="benefit-icon"><i class="fa-solid fa-money-bill-wave"></i></div>
+      <div class="benefit-title">Multiple Payments</div>
+      <div class="benefit-desc">PayPal, Crypto, Card, Cash App, Gift Card or PIX — your choice.</div>
+    </div>
+  </div>
+</section>
+
+<!-- PROOFS -->
+<section id="proofs" class="proofs-section">
+  <div class="max-w-6xl mx-auto">
+    <h2 class="proofs-title">
+      <i class="fa-solid fa-check-circle"></i> Proofs of Delivery
+    </h2>
+    <p class="proofs-subtitle">Real customers, real deliveries — verified screenshots</p>
+    <div class="proofs-grid" id="proofsGrid"><div class="proof-item"><div class="proof-fallback" id="ph-proof-1"><i class="fa-solid fa-image"></i><span>ADICIONE<br>provas/N.jpg</span></div><img src="" alt="Proof PROOF 1" loading="lazy" decoding="async" style="display:none" id="img-proof-1" draggable="false"><div class="proof-label">PROOF 1</div><div class="proof-badge"><i class="fa-solid fa-check"></i> Verified</div><div class="proof-name">Verified Customer<small>✅ Delivery confirmed</small></div></div><div class="proof-item"><div class="proof-fallback" id="ph-proof-2"><i class="fa-solid fa-image"></i><span>ADICIONE<br>provas/N.jpg</span></div><img src="" alt="Proof PROOF 2" loading="lazy" decoding="async" style="display:none" id="img-proof-2" draggable="false"><div class="proof-label">PROOF 2</div><div class="proof-badge"><i class="fa-solid fa-check"></i> Verified</div><div class="proof-name">Verified Customer<small>✅ Delivery confirmed</small></div></div><div class="proof-item"><div class="proof-fallback" id="ph-proof-3"><i class="fa-solid fa-image"></i><span>ADICIONE<br>provas/N.jpg</span></div><img src="" alt="Proof PROOF 3" loading="lazy" decoding="async" style="display:none" id="img-proof-3" draggable="false"><div class="proof-label">PROOF 3</div><div class="proof-badge"><i class="fa-solid fa-check"></i> Verified</div><div class="proof-name">Verified Customer<small>✅ Delivery confirmed</small></div></div></div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="faq-section">
+  <h2 class="faq-title">Frequently Asked <span style="color:#e50914">Questions</span></h2>
+  <p class="faq-subtitle">Everything you need to know before buying</p>
+  
+  <div class="faq-grid">
+    <div class="faq-item">
+      <div class="faq-question">
+        <span>How fast is the delivery?</span>
+        <i class="fa-solid fa-chevron-down"></i>
+      </div>
+      <div class="faq-answer">
+        Delivery is instant. As soon as your payment is confirmed, you'll receive the content directly on Telegram within seconds.
+      </div>
+    </div>
+    
+    <div class="faq-item">
+      <div class="faq-question">
+        <span>What payment methods do you accept?</span>
+        <i class="fa-solid fa-chevron-down"></i>
+      </div>
+      <div class="faq-answer">
+        We accept PayPal, Crypto (BTC/ETH/USDT), Gift Cards, Credit/Debit Cards, Cash App, and PIX. Choose your preferred method at checkout.
+      </div>
+    </div>
+    
+    <div class="faq-item">
+      <div class="faq-question">
+        <span>Is the content safe and legal?</span>
+        <i class="fa-solid fa-chevron-down"></i>
+      </div>
+      <div class="faq-answer">
+        Yes. All content is 100% safe, verified, and delivered through secure channels. We've completed 5,000+ transactions without a single complaint.
+      </div>
+    </div>
+    
+    <div class="faq-item">
+      <div class="faq-question">
+        <span>What if I have a problem?</span>
+        <i class="fa-solid fa-chevron-down"></i>
+      </div>
+      <div class="faq-answer">
+        Our support team is available 24/7. Just reach out via Telegram and we'll resolve any issue immediately.
+      </div>
+    </div>
+    
+    <div class="faq-item">
+      <div class="faq-question">
+        <span>Can I get a refund?</span>
+        <i class="fa-solid fa-chevron-down"></i>
+      </div>
+      <div class="faq-answer">
+        Due to the digital nature of our products, all sales are final. However, if there's an issue with your delivery, we'll make it right — guaranteed.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final-cta">
+  <h2>Ready to <span style="color:#e50914">Unlock Everything?</span></h2>
+  <p>Join 5,000+ happy customers and get instant access to all premium packs. Your content is one click away.</p>
+  <a href="https://t.me/BUY_ALL_NOW?text=menu" target="_blank" class="final-cta-btn">
+    <i class="fa-brands fa-telegram"></i>
+    Request Menu
+  </a>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer-simple">
+  <p>© 2026 Premium Content Vault — All rights reserved.</p>
+</footer>
+
+<!-- MODAL -->
+<div id="modal">
+  <div class="modal-box" onclick="event.stopPropagation()">
+    <div class="relative">
+      <button id="modalClose" class="absolute top-3 right-3 z-10 w-10 h-10 rounded-full bg-black/80 border border-red/40 text-white flex items-center justify-center">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      
+      <div class="video-loading" id="videoLoading">
+        <div class="video-spinner"></div>
+        <div class="video-loading-text">LOADING</div>
+        <div class="video-loading-sub">Please wait...</div>
+      </div>
+      
+      <video id="modalVideo" controls="" playsinline="" preload="none" muted="" style="display:none"></video>
+      <img id="modalImage" src="" alt="Preview" style="display:none" draggable="false">
+    </div>
+    <div class="p-5">
+      <div class="flex items-center justify-between mb-3">
+        <div class="flex items-center gap-2">
+          <span id="modalPrice" class="text-red text-2xl font-black"></span>
+          <span class="discount-tag">-20% OFF</span>
+        </div>
+        <span class="flex items-center gap-1.5 text-xs text-gray-500">
+          <i class="fa-solid fa-eye text-red"></i>
+          <span id="modalViews"></span> views
+        </span>
+      </div>
+      <h3 id="modalTitle" class="text-xl font-bold mb-2 text-white"></h3>
+      <p id="modalDesc" class="text-sm text-gray-400 mb-5"></p>
+      <button id="modalBuy" class="btn-buy">
+        <i class="fa-solid fa-credit-card"></i> Pay Now — Instant Access
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- PAYMENT MODAL -->
+<div id="paymentModal">
+  <div class="payment-box" onclick="event.stopPropagation()">
+    <div class="payment-header">
+      <button class="payment-close" id="paymentClose">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <h3>Choose Payment Method</h3>
+      <p id="paymentProductName">Select how you want to pay</p>
+    </div>
+
+    <div class="payment-methods">
+      <div class="payment-method" data-method="PayPal">
+        <div class="payment-icon paypal"><i class="fa-brands fa-paypal"></i></div>
+        <div class="payment-name">PayPal</div>
+        <div class="payment-sub">Secure</div>
+      </div>
+      <div class="payment-method" data-method="Crypto">
+        <div class="payment-icon crypto"><i class="fa-brands fa-bitcoin"></i></div>
+        <div class="payment-name">Crypto</div>
+        <div class="payment-sub">BTC/ETH/USDT</div>
+      </div>
+      <div class="payment-method" data-method="Gift Card">
+        <div class="payment-icon gift"><i class="fa-solid fa-gift"></i></div>
+        <div class="payment-name">Gift Card</div>
+        <div class="payment-sub">Binance Gift card</div>
+      </div>
+      <div class="payment-method" data-method="Card/Debit Card">
+        <div class="payment-icon card"><i class="fa-solid fa-credit-card"></i></div>
+        <div class="payment-name">Card</div>
+        <div class="payment-sub">Credit/Debit</div>
+      </div>
+      <div class="payment-method" data-method="Cash App">
+        <div class="payment-icon cashapp"><i class="fa-solid fa-dollar-sign"></i></div>
+        <div class="payment-name">Cash App</div>
+        <div class="payment-sub">Quick transfer</div>
+      </div>
+      <div class="payment-method" data-method="PIX">
+        <div class="payment-icon pix"><i class="fa-solid fa-bolt"></i></div>
+        <div class="payment-name">PIX</div>
+        <div class="payment-sub">Instant (BR)</div>
+      </div>
+    </div>
+
+    <div class="payment-footer">
+      <p><i class="fa-solid fa-lock"></i> 100% Secure Payment</p>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"><i class="fa-solid fa-check-circle"></i> <span id="toastText"></span></div>
+
+<script>
+'use strict';
+
+var CONFIG = Object.freeze({
+  TG_USER: 'BUY_ALL_NOW',
+  DISCOUNT: 20
+});
+
+var NOMES = [
+  'James Anderson','Emily Johnson','Michael Williams','Sarah Brown','David Jones','Jessica Garcia',
+  'Daniel Miller','Laura Davis','Robert Rodriguez','Jennifer Martinez','William Hernandez','Amanda Lopez',
+  'Joseph Gonzalez','Ashley Wilson','Thomas Anderson','Melissa Thomas','Charles Taylor','Stephanie Moore',
+  'Mark Jackson','Nicole Martin','Steven Lee','Rachel Perez','Kevin Thompson','Rebecca White',
+  'Brian Harris','Kimberly Sanchez','George Clark','Angela Ramirez','Edward Lewis','Michelle Robinson',
+  'Frank Walker','Lisa Young','Harry Allen','Sandra King','Jack Wright','Betty Scott',
+  'Leo Torres','Helen Nguyen','Paul Hill','Carol Flores','Raymond Green','Ruth Adams',
+  'Patrick Nelson','Virginia Baker','Gerald Hall','Dorothy Rivera','Dennis Campbell','Maria Mitchell',
+  'Walter Carter','Emma Roberts','Roger Phillips','Susan Evans','Jeffrey Turner','Nancy Torres'
+];
+
+// DETECÇÃO AUTOMÁTICA DE IMAGEM
+var FORMATOS_IMAGEM = ['jpg','jpeg','png','webp','gif','bmp','avif','JPG','JPEG','PNG','WEBP'];
+var imagemCache = {};
+var imagemDetectando = {};
+
+function detectarImagem(basePath, callback) {
+  if (imagemCache[basePath] !== undefined) {
+    callback(imagemCache[basePath]);
+    return;
+  }
+  if (imagemDetectando[basePath]) {
+    var intervalo = setInterval(function() {
+      if (imagemCache[basePath] !== undefined) {
+        clearInterval(intervalo);
+        callback(imagemCache[basePath]);
+      }
+    }, 50);
+    return;
+  }
+  if (/\.(jpg|jpeg|png|webp|gif|bmp|avif)$/i.test(basePath)) {
+    imagemCache[basePath] = basePath;
+    callback(basePath);
+    return;
+  }
+  imagemDetectando[basePath] = true;
+  var index = 0;
+  var encontrado = false;
+  function tentarProximo() {
+    if (index >= FORMATOS_IMAGEM.length) {
+      imagemCache[basePath] = null;
+      delete imagemDetectando[basePath];
+      callback(null);
+      return;
+    }
+    var formato = FORMATOS_IMAGEM[index];
+    var url = basePath + '.' + formato;
+    var img = new Image();
+    img.onload = function() {
+      if (!encontrado) {
+        encontrado = true;
+        imagemCache[basePath] = url;
+        delete imagemDetectando[basePath];
+        callback(url);
+      }
+    };
+    img.onerror = function() { index++; tentarProximo(); };
+    img.src = url;
+  }
+  tentarProximo();
+}
+
+function aplicarImagem(imgEl, placeholderEl, basePath) {
+  detectarImagem(basePath, function(url) {
+    if (url && imgEl) {
+      imgEl.src = url;
+      imgEl.style.display = 'block';
+      imgEl.onload = function() { if (placeholderEl) placeholderEl.style.display = 'none'; };
+      imgEl.onerror = function() { imgEl.style.display = 'none'; if (placeholderEl) placeholderEl.style.display = 'flex'; };
+    } else {
+      if (placeholderEl) placeholderEl.style.display = 'flex';
+    }
+  });
+}
+
+var FEATURED = {
+  id: 100,
+  title: 'ALL CONTENT',
+  price:190 ,
+  image: 'imagens/1',
+  video: 'video/1.mp4',
+  desc: 'ALL CONTENT — 1.5TB.',
+  hasVideo: true
+};
+
+// ============================================================
+// 18 CARDS — SEM extensão nas imagens (detecção automática)
+// ============================================================
+var movies = [
+  { id: 1,  title: 'CP 1',        price: 35,  image: 'imagens/2',  video: 'video/2.mp4',  desc: '8GB .', hasVideo: true },
+  { id: 2,  title: 'PREMIUM CP',                price: 30,  image: 'imagens/3',  video: 'video/3.mp4',  desc: '22GB.', hasVideo: true },
+  { id: 3,  title: 'FATHER AND DAUGHT',                price: 30,  image: 'imagens/4',  video: 'video/4.mp4',  desc: '5.8GB.', hasVideo: true },
+  { id: 4,  title: 'MOM AND SON',                price: 35,  image: 'imagens/5',  video: 'video/5.mp4',  desc: '10.5GB.', hasVideo: true },
+  { id: 5,  title: 'CP 4',             price: 40,  image: 'imagens/6',  video: 'video/6.mp4',  desc: '15GB.', hasVideo: true },
+  { id: 6,  title: 'SNAPGOD FULL EDITION',            price: 65,  image: 'imagens/7',  video: 'video/7.mp4',  desc: '500GB.', hasVideo: true },
+  { id: 7,  title: 'GAY CP',               price: 30,  image: 'imagens/8',  video: 'video/8.mp4',  desc: '3.5GB.', hasVideo: true },
+  { id: 8,  title: 'NEW AMELIA',              price: 30,  image: 'imagens/9',  video: 'video/9.mp4',  desc: '2GB.', hasVideo: true },
+  { id: 9,  title: 'BLACKMAIL',               price: 55,  image: 'imagens/10', video: 'video/10.mp4', desc: '58GB.', hasVideo: true },
+  { id: 10, title: 'RAPE',               price: 40,  image: 'imagens/11', video: 'video/11.mp4', desc: '9.8GB.', hasVideo: true },
+  { id: 11, title: 'CP 13-17',               price: 45,  image: 'imagens/12', video: 'video/12.mp4', desc: '13GB.', hasVideo: true },
+  { id: 12, title: 'AYUMI TEEN',                   price: 25,  image: 'imagens/13', video: 'video/13.mp4', desc: '10GB', hasVideo: true },
+  { id: 13, title: 'DESIREE GARCIA',              price: 25,  image: 'imagens/14', video: 'video/14.mp4', desc: '2.5GB.', hasVideo: true },
+  { id: 14, title: 'DARKZADIE',        price: 30,  image: 'imagens/15', video: 'video/15.mp4', desc: '9GB', hasVideo: true },
+  { id: 15, title: 'LIZZY AND BRO',     price: 45,  image: 'imagens/16', video: 'video/16.mp4', desc: '20GB.', hasVideo: true },
+  { id: 16, title: 'BEST CP COLLECTION',             price: 75,  image: 'imagens/17', video: 'video/17.mp4', desc: '2 FOLDER LIZZY AND IVANKA 32GB.', hasVideo: true },
+  { id: 17, title: 'ALL CP',     price: 95,  image: 'imagens/18', video: null,           desc: '200GB.', hasVideo: false },
+  { id: 18, title: 'ALL TEENS',          price: 90,  image: 'imagens/022', video: null,           desc: '500GB.', hasVideo: false },
+  { id: 19, title: 'IZZY AND DOG',   price: 40,  image: 'imagens/19', video: 'video/19.mp4', desc: 'BEST VIP CHANNEL.', hasVideo: true },
+  { id: 20, title: 'IVANKA AND BRO',   price: 40,  image: 'imagens/20', video: 'video/20.mp4', desc: '6.5GB.', hasVideo: true },
+  { id: 21, title: 'ANXIOUS PANDA',   price: 55,  image: 'imagens/21', video: 'video/21.mp4', desc: '100GB.', hasVideo: true },
+	{ id: 22, title: 'CP 2',   price: 35,  image: 'imagens/22', video: 'video/22.mp4', desc: '7GB.', hasVideo: true },
+	{ id: 23, title: 'CP 3',   price: 40,  image: 'imagens/23', video: 'video/23.mp4', desc: '4GB.', hasVideo: true },
+	{ id: 24, title: 'NEW STUFF PYT',   price: 40,  image: 'imagens/24', video: 'video/24.mp4', desc: '100GB.', hasVideo: true },
+
+	
+
+];
+
+
+
+var PROOFS = [
+  { id: 1, image: 'provas/1', name: 'Verified Customer', label: 'PROOF 1' },
+  { id: 2, image: 'provas/2', name: 'Verified Customer', label: 'PROOF 2' },
+  { id: 3, image: 'provas/3', name: 'Verified Customer', label: 'PROOF 3' }
+];
+
+var PRODUTOS = movies.map(function(m){
+  var precoOld = (m.price * 1.25).toFixed(2);
+  return Object.assign({}, m, {
+    precoOld: precoOld, desconto: CONFIG.DISCOUNT,
+    views: Math.floor(Math.random() * 900) + 100,
+    vendas: Math.floor(Math.random() * 50) + 5
+  });
+});
+
+var FEATURED_ENRICHED = Object.assign({}, FEATURED, {
+  precoOld: (FEATURED.price * 1.25).toFixed(2),
+  desconto: CONFIG.DISCOUNT,
+  views: Math.floor(Math.random() * 500) + 800,
+  vendas: Math.floor(Math.random() * 100) + 50
+});
+
+function shuffleArray(arr){
+  var a = arr.slice();
+  for (var i = a.length - 1; i > 0; i--){
+    var j = Math.floor(Math.random() * (i + 1));
+    var tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+  }
+  return a;
+}
+
+var featuredContainer = document.getElementById('featuredContainer');
+
+function renderFeatured(p){
+  var savings = (p.precoOld - p.price).toFixed(2);
+  featuredContainer.innerHTML = '' +
+    '<div class="featured-card" data-id="' + p.id + '">' +
+      '<span class="featured-badge"><i class="fa-solid fa-crown"></i> BEST SELLER</span>' +
+      '<div class="featured-image">' +
+        '<div class="img-placeholder" id="featuredPlaceholder"><div class="icon"><i class="fa-solid fa-film"></i></div><div class="label">PREMIUM</div><div class="sublabel">CONTENT</div></div>' +
+        '<img src="" alt="' + p.title + '" loading="eager" decoding="async" style="display:none" id="featuredImg" />' +
+        '<div class="play-overlay"><div class="play-btn"><i class="fa-solid fa-play"></i></div></div>' +
+      '</div>' +
+      '<div class="featured-body">' +
+        '<div class="flex items-center gap-2">' +
+          '<span class="discount-tag">-' + p.desconto + '%</span>' +
+          '<span class="flex items-center gap-1 text-[10px] text-gray-400 font-bold">' +
+            '<i class="fa-solid fa-eye text-red"></i> ' + p.views + ' views' +
+          '</span>' +
+        '</div>' +
+        '<h2 class="featured-title">' + p.title + '</h2>' +
+        '<p class="featured-desc">' + p.desc + '</p>' +
+        '<div class="featured-stats">' +
+          '<span class="flex items-center gap-1.5"><i class="fa-solid fa-eye"></i> ' + p.views + ' views</span>' +
+          '<span class="flex items-center gap-1.5"><i class="fa-solid fa-cart-shopping"></i> ' + p.vendas + ' sold</span>' +
+          '<span class="flex items-center gap-1.5"><i class="fa-solid fa-bolt"></i> Instant</span>' +
+        '</div>' +
+        '<div class="featured-price-row">' +
+          '<span class="featured-price">$' + p.price + '</span>' +
+          '<span class="featured-price-old">$' + p.precoOld + '</span>' +
+          '<span class="featured-save">SAVE $' + savings + '</span>' +
+        '</div>' +
+        '<button class="featured-buy" data-buy="' + p.id + '">' +
+          '<i class="fa-solid fa-credit-card"></i> Pay Now — Instant Access' +
+        '</button>' +
+      '</div>' +
+    '</div>';
+  
+  var imgEl = document.getElementById('featuredImg');
+  var phEl = document.getElementById('featuredPlaceholder');
+  aplicarImagem(imgEl, phEl, p.image);
+}
+
+var grid = document.getElementById('grid');
+var cartState = { produto: null };
+
+function renderCards(produtos){
+  var html = produtos.map(function(p, i){
+    var savings = (p.precoOld - p.price).toFixed(2);
+    var isFirst = i < 6;
+    var noVideo = !p.hasVideo;
+    return '' +
+      '<div class="card" data-id="' + p.id + '" style="animation-delay:' + Math.min(i * 0.03, 0.3) + 's">' +
+        '<div class="card-image">' +
+          '<div class="img-placeholder" id="ph-' + p.id + '">' +
+            '<div class="icon"><i class="fa-solid fa-film"></i></div>' +
+            '<div class="label">PREMIUM</div>' +
+            '<div class="sublabel">CONTENT</div>' +
+          '</div>' +
+          '<img src="" alt="' + p.title + '" loading="' + (isFirst ? 'eager' : 'lazy') + '" decoding="async" style="display:none" id="img-' + p.id + '" />' +
+          '<span class="badge-preview ' + (noVideo ? 'no-video' : '') + '">' +
+            '<i class="fa-solid fa-' + (noVideo ? 'image' : 'play') + '" style="font-size:8px"></i> ' + (noVideo ? 'Photo' : 'Preview') +
+          '</span>' +
+          '<span class="badge-views"><i class="fa-solid fa-eye"></i> ' + p.views + '</span>' +
+          '<div class="play-overlay">' +
+            '<div class="play-btn ' + (noVideo ? 'photo-icon' : '') + '">' +
+              '<i class="fa-solid fa-' + (noVideo ? 'image' : 'play') + '"></i>' +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+        '<div class="card-body">' +
+          '<div class="card-block-title">' +
+            '<div class="card-title-row">' +
+              '<h3 class="card-title">' + p.title + '</h3>' +
+              '<span class="discount-tag">-' + p.desconto + '%</span>' +
+            '</div>' +
+          '</div>' +
+          '<div class="card-block-desc"><p class="card-desc">' + p.desc + '</p></div>' +
+          '<div class="card-block-stats">' +
+            '<div class="stat-item"><i class="fa-solid fa-eye"></i> <span>' + p.views + ' views</span></div>' +
+            '<div class="stat-item"><i class="fa-solid fa-cart-shopping"></i> <span>' + p.vendas + ' sold</span></div>' +
+          '</div>' +
+          '<div class="card-block-price">' +
+            '<div>' +
+              '<div class="price-label">Price</div>' +
+              '<div class="price-row">' +
+                '<span class="card-price">$' + p.price + '</span>' +
+                '<span class="card-price-old">$' + p.precoOld + '</span>' +
+              '</div>' +
+            '</div>' +
+            '<div class="save-badge">SAVE $' + savings + '</div>' +
+          '</div>' +
+          '<div class="card-block-action">' +
+            '<button class="btn-buy" data-buy="' + p.id + '">' +
+              '<i class="fa-solid fa-credit-card"></i> Pay Now' +
+            '</button>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+  }).join('');
+  grid.innerHTML = html;
+  
+  produtos.forEach(function(p) {
+    var imgEl = document.getElementById('img-' + p.id);
+    var phEl = document.getElementById('ph-' + p.id);
+    aplicarImagem(imgEl, phEl, p.image);
+  });
+}
+
+function renderProofs(){
+  var g = document.getElementById('proofsGrid');
+  g.innerHTML = PROOFS.map(function(p){
+    return '' +
+      '<div class="proof-item">' +
+        '<div class="proof-fallback" id="ph-proof-' + p.id + '"><i class="fa-solid fa-image"></i><span>LOADING...</span></div>' +
+        '<img src="" alt="Proof ' + p.label + '" loading="lazy" decoding="async" style="display:none" id="img-proof-' + p.id + '" />' +
+        '<div class="proof-label">' + p.label + '</div>' +
+        '<div class="proof-badge"><i class="fa-solid fa-check"></i> Verified</div>' +
+        '<div class="proof-name">' + p.name + '<small>✅ Delivery confirmed</small></div>' +
+      '</div>';
+  }).join('');
+  
+  PROOFS.forEach(function(p) {
+    var imgEl = document.getElementById('img-proof-' + p.id);
+    var phEl = document.getElementById('ph-proof-' + p.id);
+    detectarImagem(p.image, function(url) {
+      if (url && imgEl) {
+        imgEl.src = url;
+        imgEl.style.display = 'block';
+        imgEl.onload = function() { if (phEl) phEl.style.display = 'none'; };
+        imgEl.onerror = function() {
+          if (phEl) phEl.innerHTML = '<i class="fa-solid fa-image"></i><span>ADICIONE<br>provas/N.jpg</span>';
+        };
+      } else if (phEl) {
+        phEl.innerHTML = '<i class="fa-solid fa-image"></i><span>ADICIONE<br>provas/N.jpg</span>';
+      }
+    });
+  });
+}
+
+renderFeatured(FEATURED_ENRICHED);
+var currentOrder = shuffleArray(PRODUTOS);
+renderCards(currentOrder);
+renderProofs();
+
+function handleCardClick(e){
+  var buyBtn = e.target.closest('[data-buy]');
+  if (buyBtn){
+    e.stopPropagation();
+    var id = +buyBtn.dataset.buy;
+    var p = id === 100 ? FEATURED_ENRICHED : PRODUTOS.find(function(x){ return x.id === id; });
+    if (p) abrirPagamento(p);
+    return;
+  }
+  var card = e.target.closest('.card, .featured-card');
+  if (card){
+    var cid = +card.dataset.id;
+    var prod = cid === 100 ? FEATURED_ENRICHED : PRODUTOS.find(function(x){ return x.id === cid; });
+    if (prod) abrirPreview(prod);
+  }
+}
+grid.addEventListener('click', handleCardClick);
+featuredContainer.addEventListener('click', handleCardClick);
+
+var modal = document.getElementById('modal');
+var modalVideo = document.getElementById('modalVideo');
+var modalImage = document.getElementById('modalImage');
+var videoLoading = document.getElementById('videoLoading');
+var videoTimeout = null;
+var isVideoLoading = false;
+var currentVideoSrc = '';
+
+function abrirPreview(p){
+  cartState.produto = p;
+  document.getElementById('modalTitle').textContent = p.title;
+  document.getElementById('modalPrice').textContent = '$' + p.price;
+  document.getElementById('modalViews').textContent = p.views;
+  document.getElementById('modalDesc').textContent = p.desc;
+
+  if (videoTimeout) { clearTimeout(videoTimeout); videoTimeout = null; }
+  isVideoLoading = false;
+  try {
+    modalVideo.pause();
+    modalVideo.removeAttribute('src');
+    modalVideo.innerHTML = '';
+    modalVideo.load();
+  } catch(e) {}
+
+  if (!p.hasVideo || !p.video){
+    modalVideo.style.display = 'none';
+    modalImage.style.display = 'block';
+    videoLoading.style.display = 'none';
+    detectarImagem(p.image, function(url) { modalImage.src = url || ''; });
+    modal.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    return;
+  }
+
+  modalImage.style.display = 'none';
+  modalVideo.style.display = 'block';
+  videoLoading.style.display = 'flex';
+  videoLoading.querySelector('.video-loading-text').textContent = 'LOADING';
+  videoLoading.querySelector('.video-loading-sub').textContent = 'Please wait...';
+
+  modal.classList.add('open');
+  document.body.style.overflow = 'hidden';
+
+  if (currentVideoSrc === p.video) {
+    videoLoading.style.display = 'none';
+    setTimeout(function(){ modalVideo.play().catch(function(){}); }, 100);
+    return;
+  }
+  currentVideoSrc = p.video;
+
+  setTimeout(function(){
+    isVideoLoading = true;
+    modalVideo.preload = 'auto';
+    modalVideo.src = p.video;
+    modalVideo.muted = true;
+    modalVideo.load();
+
+    videoTimeout = setTimeout(function(){
+      if (isVideoLoading) {
+        videoLoading.querySelector('.video-loading-text').textContent = 'STILL LOADING...';
+        videoLoading.querySelector('.video-loading-sub').textContent = 'Slow connection';
+      }
+    }, 3000);
+
+    var videoReady = false;
+    function onReady(){
+      if (videoReady || !isVideoLoading) return;
+      videoReady = true;
+      isVideoLoading = false;
+      if (videoTimeout) { clearTimeout(videoTimeout); videoTimeout = null; }
+      videoLoading.style.display = 'none';
+      modalVideo.play().catch(function(){});
+    }
+    modalVideo.addEventListener('loadeddata', onReady, { once: true });
+    modalVideo.addEventListener('canplay', onReady, { once: true });
+    modalVideo.addEventListener('error', function(){
+      if (isVideoLoading) {
+        isVideoLoading = false;
+        if (videoTimeout) { clearTimeout(videoTimeout); videoTimeout = null; }
+        videoLoading.style.display = 'none';
+        showToast('Video not available');
+      }
+    }, { once: true });
+    setTimeout(function(){
+      if (isVideoLoading) {
+        isVideoLoading = false;
+        if (videoTimeout) { clearTimeout(videoTimeout); videoTimeout = null; }
+        videoLoading.style.display = 'none';
+        modalVideo.play().catch(function(){});
+      }
+    }, 10000);
+  }, 50);
+}
+
+function fecharPreview(){
+  if (videoTimeout) { clearTimeout(videoTimeout); videoTimeout = null; }
+  isVideoLoading = false;
+  currentVideoSrc = '';
+  modal.classList.remove('open');
+  try {
+    modalVideo.pause();
+    modalVideo.removeAttribute('src');
+    modalVideo.innerHTML = '';
+    modalVideo.load();
+  } catch(e) {}
+  modalImage.src = '';
+  document.body.style.overflow = '';
+}
+
+document.getElementById('modalClose').onclick = fecharPreview;
+modal.addEventListener('click', function(e){ if (e.target === modal) fecharPreview(); });
+document.addEventListener('keydown', function(e){
+  if (e.key === 'Escape'){
+    if (modal.classList.contains('open')) fecharPreview();
+    if (paymentModal.classList.contains('open')) fecharPagamento();
+  }
+});
+
+var paymentModal = document.getElementById('paymentModal');
+var paymentProductName = document.getElementById('paymentProductName');
+
+function abrirPagamento(p){
+  cartState.produto = p;
+  paymentProductName.textContent = p.title + ' — $' + p.price;
+  paymentModal.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function fecharPagamento(){
+  paymentModal.classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+document.getElementById('paymentClose').onclick = fecharPagamento;
+paymentModal.addEventListener('click', function(e){
+  if (e.target === paymentModal) fecharPagamento();
+});
+
+document.getElementById('modalBuy').onclick = function(){
+  if (cartState.produto) abrirPagamento(cartState.produto);
+};
+
+document.querySelectorAll('.payment-method').forEach(function(el){
+  el.addEventListener('click', function(){
+    var metodo = el.dataset.method;
+    if (!cartState.produto) return;
+    enviarTelegram(cartState.produto, metodo);
+  });
+});
+
+function enviarTelegram(p, metodo){
+  var pedido = '#HF-' + Math.random().toString(36).substring(2, 9).toUpperCase();
+  var msg = 'Hi 👋\n\n' +
+    'I want to buy:\n' +
+    'Product: ' + p.title + '\n' +
+    'Price: $' + p.price + '\n' +
+    'Payment Method: ' + metodo + '\n' +
+    'Order: ' + pedido;
+
+  window.open('https://t.me/' + CONFIG.TG_USER + '?text=' + encodeURIComponent(msg), '_blank');
+  fecharPagamento();
+  fecharPreview();
+  showToast('Opening Telegram with ' + metodo + '...');
+}
+
+function doShuffle(){
+  currentOrder = shuffleArray(PRODUTOS);
+  renderCards(currentOrder);
+  document.getElementById('catalog').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  showToast('Catalog shuffled!');
+}
+document.getElementById('shuffleBtn').onclick = doShuffle;
+document.getElementById('mobileShuffle').addEventListener('click', function(e){
+  e.preventDefault();
+  doShuffle();
+  fecharMenu();
+});
+
+var menuBtn = document.getElementById('menuBtn');
+var mobileMenu = document.getElementById('mobileMenu');
+var menuBackdrop = document.getElementById('menuBackdrop');
+
+function abrirMenu(){
+  mobileMenu.classList.add('open');
+  menuBackdrop.classList.add('show');
+  document.body.style.overflow = 'hidden';
+}
+function fecharMenu(){
+  mobileMenu.classList.remove('open');
+  menuBackdrop.classList.remove('show');
+  document.body.style.overflow = '';
+}
+menuBtn.onclick = function(){
+  if (mobileMenu.classList.contains('open')) fecharMenu();
+  else abrirMenu();
+};
+menuBackdrop.onclick = fecharMenu;
+
+window.addEventListener('scroll', function(){
+  var header = document.getElementById('mainHeader');
+  if (window.scrollY > 10) header.classList.add('scrolled');
+  else header.classList.remove('scrolled');
+}, { passive: true });
+
+var toastTimeout;
+function showToast(msg){
+  var toast = document.getElementById('toast');
+  document.getElementById('toastText').textContent = msg;
+  toast.classList.add('show');
+  clearTimeout(toastTimeout);
+  toastTimeout = setTimeout(function(){ toast.classList.remove('show'); }, 2500);
+}
+
+var countdownSeconds = 15 * 60;
+function updateCountdown(){
+  var min = Math.floor(countdownSeconds / 60);
+  var sec = countdownSeconds % 60;
+  var el = document.getElementById('countdown');
+  if (el) el.textContent = ('0'+min).slice(-2) + ':' + ('0'+sec).slice(-2);
+  if (countdownSeconds > 0) countdownSeconds--;
+}
+updateCountdown();
+setInterval(updateCountdown, 1000);
+
+document.querySelectorAll('.faq-item').forEach(function(item){
+  var q = item.querySelector('.faq-question');
+  q.addEventListener('click', function(){
+    var isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(function(i){ i.classList.remove('open'); });
+    if (!isOpen) item.classList.add('open');
+  });
+});
+
+var bubbleContainer = document.createElement('div');
+bubbleContainer.id = 'bubbleContainer';
+document.body.appendChild(bubbleContainer);
+
+function getRandomItem(arr){ return arr[Math.floor(Math.random() * arr.length)]; }
+function getHoraAtual(){
+  var d = new Date();
+  return ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2);
+}
+
+var ALL_PRODUCT_TITLES = [FEATURED.title].concat(movies.map(function(m){ return m.title; }));
+
+function mostrarBolha(){
+  var nome = getRandomItem(NOMES);
+  var produto = getRandomItem(ALL_PRODUCT_TITLES);
+  var hora = getHoraAtual();
+
+  var bubble = document.createElement('div');
+  bubble.className = 'sales-bubble';
+  bubble.innerHTML =
+    '<div class="bubble-check"><i class="fa-solid fa-check"></i></div>' +
+    '<div class="bubble-text">' +
+      '<span class="bubble-name">' + nome + '</span> just bought ' +
+      '<span class="bubble-product">' + produto + '</span> 🔥' +
+    '</div>' +
+    '<div class="bubble-time">' + hora + '</div>';
+  bubbleContainer.appendChild(bubble);
+
+  setTimeout(function(){
+    bubble.classList.add('hide');
+    setTimeout(function(){ bubble.remove(); }, 400);
+  }, 8000);
+}
+
+setTimeout(mostrarBolha, 3000);
+function agendarProxima(){
+  var delay = Math.floor(Math.random() * 15000) + 25000;
+  setTimeout(function(){
+    mostrarBolha();
+    agendarProxima();
+  }, delay);
+}
+agendarProxima();
+
+// ============================================================
+// PROTEÇÃO ANTI-CLONAGEM (SEGURA — funciona no celular)
+// ============================================================
+(function protecao(){
+  // Bloqueia F12 e atalhos de DevTools (só funciona em desktop)
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'F12' ||
+        (e.ctrlKey && e.shiftKey && (e.key === 'I' || e.key === 'i')) ||
+        (e.ctrlKey && e.shiftKey && (e.key === 'J' || e.key === 'j')) ||
+        (e.ctrlKey && (e.key === 'U' || e.key === 'u'))){
+      e.preventDefault();
+      return false;
+    }
+  });
+
+  // Bloqueia botão direito
+  document.addEventListener('contextmenu', function(e){ e.preventDefault(); });
+
+  // Detecta mobile (celular NUNCA é bloqueado)
+  var isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent) || window.innerWidth < 768;
+
+  // Só detecta DevTools em desktop
+  if (!isMobile) {
+    var devtoolsAberto = false;
+    setInterval(function(){
+      var threshold = 200;
+      if (window.outerWidth - window.innerWidth > threshold ||
+          window.outerHeight - window.innerHeight > threshold){
+        if (!devtoolsAberto){
+          devtoolsAberto = true;
+          document.body.innerHTML = '<div style="padding:40px;text-align:center;font-family:sans-serif;background:#0a0a0a;color:#e50914;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center"><h1>⛔ ACCESS BLOCKED</h1><p style="margin-top:20px;color:#999">DevTools detected. Close and reload.</p></div>';
+        }
+      }
+    }, 1000);
+  }
+
+  // Bloqueia seleção (permite inputs)
+  document.addEventListener('selectstart', function(e){
+    if (!e.target.closest('input, textarea')) e.preventDefault();
+  });
+
+  // Bloqueia arrastar imagens
+  document.querySelectorAll('img').forEach(function(img){ img.draggable = false; });
+})();
+
+document.addEventListener('dblclick', function(e){
+  if (e.target.closest('button') || e.target.closest('.card')) e.preventDefault();
+}, { passive: false });
+</script><div id="bubbleContainer"></div>
+
+</body></html>
